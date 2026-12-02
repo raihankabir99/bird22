@@ -115,6 +115,12 @@ export const AvianCareDnaPage: React.FC = () => {
               </div>
             ))}
           </div>
+
+          <p className="font-label-sm text-label-sm text-secondary-fixed/90 bg-tertiary/60 border border-primary-fixed/15 rounded-xl px-3 py-2 leading-relaxed">
+            {lang === 'ar'
+              ? 'أداة عرض توضيحية: بيانات الشهادات والأرقام المعروضة للتجربة فقط وليست وثائق فعلية.'
+              : 'Demo tool: the certificate data and figures shown are sample content, not real records.'}
+          </p>
         </div>
         <div className="lg:col-span-5 h-72 lg:h-full min-h-[320px]">
           <SafeImage
@@ -313,7 +319,7 @@ export const AvianCareDnaPage: React.FC = () => {
               price: '250 SAR',
               badge: lang === 'ar' ? 'الأكثر طلباً' : 'Most Popular',
               features: [
-                lang === 'ar' ? 'تحديد الجنس بدقة 99.9% بالدم أو الريش' : '99.9% accurate gender determination',
+                lang === 'ar' ? 'تحديد الجنس بالدم أو الريش' : 'Gender determination by blood or feather',
                 lang === 'ar' ? 'إصدار جواز وثيقة مختوم برقم الحجل' : 'Official passport document with ring number',
                 lang === 'ar' ? 'فحص فيزيائي شامل للوزن والريش' : 'Full physical weight & plumage exam',
               ],

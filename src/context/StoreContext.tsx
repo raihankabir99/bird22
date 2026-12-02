@@ -72,12 +72,9 @@ interface PersistedState {
 }
 
 function loadInitialState(): PersistedState {
-  const defaultCart: CartItem[] = [
-    { productId: 'ksk-2024-09', quantity: 1 },
-    { productId: 'nutribird-p15', quantity: 1 },
-    { productId: 'ferplast-cage-1290', quantity: 1 },
-  ];
-  const defaultWishlist = ['mcw-sc-89', 'italian-cage-vip', 'versele-prestige-15', 'ckt-wh-04'];
+  // First-time visitors start with a clean cart and wishlist.
+  const defaultCart: CartItem[] = [];
+  const defaultWishlist: string[] = [];
 
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -85,7 +82,7 @@ function loadInitialState(): PersistedState {
       return {
         cart: defaultCart,
         wishlistIds: defaultWishlist,
-        couponCode: 'AHSA10',
+        couponCode: '',
         shippingMethod: 'hofuf-vip',
         catalog: INITIAL_CATALOG,
         certificates: INITIAL_CERTIFICATES,
@@ -111,7 +108,7 @@ function loadInitialState(): PersistedState {
     return {
       cart: defaultCart,
       wishlistIds: defaultWishlist,
-      couponCode: 'AHSA10',
+      couponCode: '',
       shippingMethod: 'hofuf-vip',
       catalog: INITIAL_CATALOG,
       certificates: INITIAL_CERTIFICATES,

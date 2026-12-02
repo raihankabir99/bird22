@@ -112,7 +112,7 @@ export const CartCheckoutPage: React.FC = () => {
 
     clearCart();
     setStep(3);
-    showToast(lang === 'ar' ? `تم تأكيد طلبك رقم ${created.id} وإصدار وثيقة النقل البيطرية` : `Order confirmed #${created.id} with transport documentation`, 'success');
+    showToast(lang === 'ar' ? `تم حفظ الطلب رقم ${created.id} كمسودة تجريبية — أرسله عبر واتساب لتأكيده` : `Order saved as draft #${created.id} — send it on WhatsApp to confirm`, 'success');
   };
 
   return (
@@ -572,7 +572,7 @@ export const CartCheckoutPage: React.FC = () => {
               </div>
               <div>
                 <span className="font-label-md text-label-md text-secondary font-bold">
-                  {lang === 'ar' ? 'وثيقة طلب ونقل بيطري رسمية' : 'Official Veterinary Order & Transfer Document'}
+                  {lang === 'ar' ? 'مسودة طلب (نسخة تجريبية)' : 'Order draft (demo)'}
                 </span>
                 <h2 className="font-headline-md text-2xl text-primary font-bold">
                   {dict.cart.orderSuccessTitle}
@@ -585,6 +585,18 @@ export const CartCheckoutPage: React.FC = () => {
                 {confirmedOrder.trackingId}
               </span>
             </div>
+          </div>
+
+          <div className="rounded-2xl border border-secondary/40 bg-secondary-fixed/40 p-4 font-body-sm text-body-sm text-on-secondary-fixed space-y-1">
+            <p className="font-label-lg text-label-lg font-bold flex items-center gap-2">
+              <span className="material-symbols-outlined text-base">info</span>
+              {lang === 'ar' ? 'لم يتم أي دفع ولم يُرسل الطلب' : 'No payment was taken and no order was sent'}
+            </p>
+            <p>
+              {lang === 'ar'
+                ? 'هذه نسخة تجريبية تُحفظ في متصفحك فقط. أرسل تفاصيل الطلب عبر واتساب ليؤكدها فريق المعرض معك.'
+                : 'This is a demo saved in your browser only. Send the details on WhatsApp so our showroom team can confirm them with you.'}
+            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-surface-container-low p-6 rounded-2xl font-body-sm text-body-sm">
@@ -614,7 +626,7 @@ export const CartCheckoutPage: React.FC = () => {
 
           <div className="flex items-center justify-between p-5 rounded-2xl bg-primary/5 border border-primary/20">
             <span className="font-headline-sm text-base text-primary font-bold">
-              {lang === 'ar' ? `الإجمالي المسدد (${confirmedOrder.itemsCount} منتجات)` : `Paid Total (${confirmedOrder.itemsCount} items)`}
+              {lang === 'ar' ? `إجمالي الطلب (${confirmedOrder.itemsCount} منتجات)` : `Order Total (${confirmedOrder.itemsCount} items)`}
             </span>
             <span className="font-display-lg text-2xl text-primary font-bold tabular-nums">
               {confirmedOrder.total.toLocaleString('en-US')} {lang === 'ar' ? 'ر.س' : 'SAR'}

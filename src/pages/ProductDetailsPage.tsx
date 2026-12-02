@@ -218,19 +218,19 @@ export const ProductDetailsPage: React.FC = () => {
             <div className="flex items-center gap-2">
               <span className="material-symbols-outlined text-primary">verified_user</span>
               <span className="font-label-sm text-label-sm font-bold text-primary">
-                {lang === 'ar' ? 'حجل مغلق أصلي' : 'Closed Leg Band'}
+                {lang === 'ar' ? 'بيانات الحجل' : 'Leg Band Details'}
               </span>
             </div>
             <div className="flex items-center gap-2">
               <span className="material-symbols-outlined text-secondary">biotech</span>
               <span className="font-label-sm text-label-sm font-bold text-primary">
-                {lang === 'ar' ? 'خلو من الفيروسات PCR' : 'PCR Disease Free'}
+                {lang === 'ar' ? 'تقارير الفحص عند الطلب' : 'Screening Reports on Request'}
               </span>
             </div>
             <div className="flex items-center gap-2">
               <span className="material-symbols-outlined text-primary">workspace_premium</span>
               <span className="font-label-sm text-label-sm font-bold text-primary">
-                {lang === 'ar' ? 'ضمان صحة 14-30 يوم' : 'Health Guarantee'}
+                {lang === 'ar' ? 'شروط الضمان بالكتابة' : 'Written Warranty Terms'}
               </span>
             </div>
           </div>
@@ -522,7 +522,7 @@ export const ProductDetailsPage: React.FC = () => {
           {activeTab === 'warranty' && (
             <div className="space-y-4 font-body-md text-body-md text-on-surface-variant leading-relaxed max-w-3xl">
               <h3 className="font-headline-sm text-lg text-primary font-bold">
-                {lang === 'ar' ? 'تعهد وضمان متجر هواة الببغاء بالأحساء' : 'Bird Lovers Al-Ahsa Health Guarantee & Pledges'}
+                {lang === 'ar' ? 'سياسة الضمان والشروط' : 'Warranty Policy & Terms'}
               </h3>
               <p>{dict.product.warrantyText}</p>
             </div>
@@ -542,7 +542,7 @@ export const ProductDetailsPage: React.FC = () => {
                           {rev.author}
                         </p>
                         <p className="font-label-sm text-label-sm text-on-surface-variant">
-                          {rev.city} • {lang === 'ar' ? 'طلب موثق' : 'Verified Order'} {rev.orderNumber}
+                          {rev.city} • {lang === 'ar' ? 'طلب رقم' : 'Order'} {rev.orderNumber}
                         </p>
                       </div>
                       <span className="font-label-sm text-label-sm text-outline">

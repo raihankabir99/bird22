@@ -164,16 +164,16 @@ export const CatalogPage: React.FC = () => {
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 border-t border-tertiary-container font-label-sm text-label-sm text-primary-fixed-dim">
           <span className="inline-flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-base text-secondary-fixed">nature_people</span>
-            {lang === 'ar' ? 'مرخص من المركز الوطني لتنمية الحياة الفطرية' : 'National Center for Wildlife licensed'}
+            <span className="material-symbols-outlined text-base text-secondary-fixed">store</span>
+            {lang === 'ar' ? 'صالة عرض بالهفوف' : 'Al-Hofuf showroom'}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-base text-secondary-fixed">health_and_safety</span>
-            {lang === 'ar' ? 'حجر 14 يوماً + فحص PCR' : '14-day quarantine + PCR'}
+            <span className="material-symbols-outlined text-base text-secondary-fixed">local_shipping</span>
+            {lang === 'ar' ? 'استلام مباشر أو توصيل' : 'Pickup or delivery'}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-base text-secondary-fixed">check_circle</span>
-            {lang === 'ar' ? 'معروف الذهبي' : 'Maroof Gold'}
+            <span className="material-symbols-outlined text-base text-secondary-fixed">folder_special</span>
+            {lang === 'ar' ? 'اسأل عن وثائق كل طير' : 'Ask for each bird\u2019s documents'}
           </span>
         </div>
       </div>

@@ -65,10 +65,10 @@ export const AboutSanctuaryPage: React.FC = () => {
       {/* 4 Stat Cards */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-6">
         {[
-          { num: '+1,450', label: lang === 'ar' ? 'طائر نادر تم تسليمه للمربين بالمملكة' : 'Rare birds delivered across KSA' },
-          { num: '100%', label: lang === 'ar' ? 'توثيق بشهادات DNA وحجل مقفل' : 'DNA verified with closed leg bands' },
-          { num: '+12', label: lang === 'ar' ? 'عاماً من الخبرة في ترويض وتفريخ النوادر' : 'Years of breeding & taming expertise' },
-          { num: '4.9/5', label: lang === 'ar' ? 'تقييم رضا عملائنا في معروف وجوجل' : 'Client satisfaction rating' },
+          { num: 'الهفوف', label: lang === 'ar' ? 'موقع صالة العرض بالأحساء' : 'Our showroom in Al-Ahsa' },
+          { num: 'واتساب', label: lang === 'ar' ? 'قناة التواصل المباشرة' : 'Direct contact channel' },
+          { num: 'الوثائق', label: lang === 'ar' ? 'تُعرض عند الطلب لكل طير' : 'Shown on request for each bird' },
+          { num: 'التوصيل', label: lang === 'ar' ? 'يُنسَّق حسب المدينة والطلب' : 'Arranged by city and order' },
         ].map((stat) => (
           <div
             key={stat.label}
@@ -127,8 +127,8 @@ export const AboutSanctuaryPage: React.FC = () => {
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
                 {lang === 'ar'
-                  ? 'خبرة تتجاوز 14 عاماً في تشخيص أمراض الببغاوات، بروتوكولات الحجر الصحي، وإصدار شهادات الخلو الفيروسي PCR.'
-                  : 'Over 14 years of experience diagnosing avian diseases, quarantine protocols, and issuing PCR clearance certificates.'}
+                  ? 'يشرف على رعاية الطيور في المعرض ويقدّم التوجيه للمربين حول التغذية والفحص قبل الاقتناء.'
+                  : 'Oversees bird care at the showroom and guides owners on nutrition and screening before acquisition.'}
               </p>
             </div>
           </div>
@@ -174,14 +174,14 @@ export const AboutSanctuaryPage: React.FC = () => {
               sub: lang === 'ar' ? 'معاينة هادئة للطيور' : 'Quiet bird viewing',
             },
             {
-              title: lang === 'ar' ? 'وحدة المختبر وفحص PCR' : 'PCR Laboratory Unit',
+              title: lang === 'ar' ? 'غرفة التوثيق والفحص' : 'Documentation & Screening Room',
               img: TEAM_AND_FACILITIES.facilityLab,
-              sub: lang === 'ar' ? 'تحليل عينات DNA خلال 48 ساعة' : 'DNA test results in 48 hours',
+              sub: lang === 'ar' ? 'مراجعة وثائق الطيور مع الفريق' : 'Review bird documents with our team',
             },
             {
-              title: lang === 'ar' ? 'جناح الحجر البيطري المعزول' : 'Isolated Quarantine Pavilion',
+              title: lang === 'ar' ? 'جناح العزل والمراقبة' : 'Isolation & Monitoring Pavilion',
               img: TEAM_AND_FACILITIES.facilityQuarantine,
-              sub: lang === 'ar' ? 'عزل 14 يوم قبل العرض' : '14-day pre-display isolation',
+              sub: lang === 'ar' ? 'مراقبة الطيور الجديدة قبل العرض' : 'New arrivals monitored before display',
             },
             {
               title: lang === 'ar' ? 'حضانة الغر اليدوي الذكية' : 'Smart Hand-Feeding Nursery',
@@ -212,10 +212,10 @@ export const AboutSanctuaryPage: React.FC = () => {
         </h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { code: 'NCW', title: lang === 'ar' ? 'المركز الوطني لتنمية الحياة الفطرية' : 'National Center for Wildlife' },
-            { code: 'MEWA', title: lang === 'ar' ? 'وزارة البيئة والمياه والزراعة' : 'Ministry of Environment, Water & Agriculture' },
-            { code: 'MAROOF', title: lang === 'ar' ? 'موثق في منصة معروف الذهبية' : 'Maroof Gold Verified Platform' },
-            { code: 'CR-AHSA', title: lang === 'ar' ? 'سجل تجاري نظامي بالأحساء' : 'Official Al-Ahsa Commercial Registration' },
+            { code: 'SHOWROOM', title: lang === 'ar' ? 'صالة عرض بالهفوف — الأحساء' : 'Showroom in Al-Hofuf, Al-Ahsa' },
+            { code: 'DOCS', title: lang === 'ar' ? 'وثائق المنتج تُعرض عند الطلب' : 'Product documents on request' },
+            { code: 'RING', title: lang === 'ar' ? 'بيانات رقم الحجل لكل طير' : 'Leg-band number details per bird' },
+            { code: 'TERMS', title: lang === 'ar' ? 'شروط الضمان مكتوبة قبل السداد' : 'Warranty terms in writing before payment' },
           ].map((acc) => (
             <div
               key={acc.code}

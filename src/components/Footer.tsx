@@ -48,20 +48,20 @@ export const Footer: React.FC = () => {
 
   const trustItems = [
     {
-      icon: 'nature_people',
-      label: lang === 'ar' ? 'المركز الوطني لتنمية الحياة الفطرية' : 'National Center for Wildlife',
+      icon: 'store',
+      label: lang === 'ar' ? 'صالة عرض بالهفوف — الأحساء' : 'Showroom in Al-Hofuf, Al-Ahsa',
     },
     {
-      icon: 'workspace_premium',
-      label: lang === 'ar' ? 'معروف الذهبي' : 'Maroof Gold',
-    },
-    {
-      icon: 'health_and_safety',
-      label: lang === 'ar' ? 'حجر بيطري 14 يوماً + فحص PCR' : '14-day quarantine + PCR screening',
+      icon: 'folder_special',
+      label: lang === 'ar' ? 'وثائق كل طير متاحة عند الطلب' : 'Bird documents available on request',
     },
     {
       icon: 'local_shipping',
-      label: lang === 'ar' ? 'توصيل VIP مكيّف بالهفوف والمملكة' : 'VIP climate delivery in Al-Hofuf & KSA',
+      label: lang === 'ar' ? 'استلام من المعرض أو توصيل يُنسَّق معك' : 'Showroom pickup or arranged delivery',
+    },
+    {
+      icon: 'chat',
+      label: lang === 'ar' ? 'تواصل مباشر عبر واتساب' : 'Direct contact on WhatsApp',
     },
   ];
 
@@ -87,12 +87,12 @@ export const Footer: React.FC = () => {
               </p>
               <div className="flex flex-wrap items-center gap-2 pt-2">
                 <div className="px-2.5 py-1 rounded bg-tertiary text-secondary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
-                  <span className="material-symbols-outlined text-xs">verified_user</span>
-                  {lang === 'ar' ? 'سجل تجاري موثق' : 'Certified CR'}
+                  <span className="material-symbols-outlined text-xs">store</span>
+                  {lang === 'ar' ? 'صالة عرض بالهفوف' : 'Al-Hofuf Showroom'}
                 </div>
                 <div className="px-2.5 py-1 rounded bg-tertiary text-secondary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
-                  <span className="material-symbols-outlined text-xs">check_circle</span>
-                  {lang === 'ar' ? 'معروف الذهبي' : 'Maroof Gold'}
+                  <span className="material-symbols-outlined text-xs">chat</span>
+                  {lang === 'ar' ? 'تواصل واتساب' : 'WhatsApp Contact'}
                 </div>
               </div>
             </div>

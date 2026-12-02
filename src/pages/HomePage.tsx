@@ -194,6 +194,16 @@ export const HomePage: React.FC = () => {
                 <span className="material-symbols-outlined">inventory_2</span>
                 <span>{dict.home.shopSupplies}</span>
               </button>
+
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-surface-bright/10 hover:bg-surface-bright/20 text-surface-bright font-label-lg text-label-lg font-semibold px-6 py-3.5 rounded-xl border border-surface-bright/30 transition-all backdrop-blur-sm"
+              >
+                <span className="material-symbols-outlined">chat</span>
+                <span>{lang === 'ar' ? 'تواصل واتساب' : 'Contact on WhatsApp'}</span>
+              </a>
             </div>
 
             <div className="grid grid-cols-3 gap-4 pt-6 border-t border-tertiary-container">

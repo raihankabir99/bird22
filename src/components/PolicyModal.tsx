@@ -111,7 +111,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ policy, onClose }) => 
             </button>
             <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-container text-primary font-label-sm text-label-sm font-bold">
               <span className="material-symbols-outlined text-base text-secondary">check_circle</span>
-              {lang === 'ar' ? 'معروف الذهبي' : 'Maroof Gold'}
+              {lang === 'ar' ? 'الوثائق متاحة عند الطلب' : 'Documents on request'}
             </span>
           </div>
         </div>
