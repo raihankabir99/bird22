@@ -1,8 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { SafeImage } from '../components/SafeImage';
+import { StockBadge } from '../components/StockBadge';
 import { useStore } from '../context/StoreContext';
 import { TEAM_AND_FACILITIES } from '../data/storeData';
 import { t } from '../i18n/translations';
+import { getStockInfo } from '../lib/catalog';
 
 export const WishlistPage: React.FC = () => {
   const {
@@ -204,16 +206,17 @@ export const WishlistPage: React.FC = () => {
                 >
                   <span className="material-symbols-outlined text-lg">delete</span>
                 </button>
-                <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-md bg-primary/90 text-secondary-fixed font-label-sm text-label-sm">
-                  {item.availabilityText}
-                </span>
+
               </div>
 
               <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                 <div className="space-y-1">
-                  <span className="font-label-sm text-label-sm text-outline tabular-nums">
-                    {item.ringNumber || item.code}
-                  </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <StockBadge item={item} lang={lang} />
+                    <span className="font-label-sm text-label-sm text-outline tabular-nums">
+                      {item.ringNumber || item.code}
+                    </span>
+                  </div>
                   <button
                     type="button"
                     onClick={() => navigateTo('product-details', { productId: item.id })}
@@ -234,9 +237,15 @@ export const WishlistPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => addToCart(item.id, 1)}
-                      className="bg-primary hover:bg-tertiary text-on-primary font-label-md text-label-md font-bold py-2.5 rounded-xl transition-colors"
+                      disabled={!getStockInfo(item).canPurchase}
+                      title={!getStockInfo(item).canPurchase ? dict.stock.reservedNote : undefined}
+                      className="bg-primary hover:bg-tertiary text-on-primary font-label-md text-label-md font-bold py-2.5 rounded-xl transition-colors disabled:bg-surface-container-high disabled:text-on-surface-variant disabled:cursor-not-allowed"
                     >
-                      {dict.actions.addToCart}
+                      {getStockInfo(item).canPurchase
+                        ? dict.actions.addToCart
+                        : getStockInfo(item).state === 'reserved'
+                          ? dict.stock.reservedShort
+                          : dict.stock.soldOutShort}
                     </button>
                     <button
                       type="button"

@@ -1,5 +1,18 @@
 import { CatalogItem, DnaCertificate, ProductReview } from '../types';
 
+/**
+ * Approved business contact & location details.
+ * Single source of truth so phone/WhatsApp/email/map links stay in sync.
+ */
+export const BUSINESS_PHONE = '+966592049741';
+export const BUSINESS_PHONE_DISPLAY = '+966 59 204 9741';
+export const WHATSAPP_URL = 'https://wa.me/966592049741';
+export const BUSINESS_EMAIL = 'care@pawnest.sa';
+export const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/pxiZzrKytFC3zoDVA';
+
+export const whatsappLink = (message?: string) =>
+  message ? `${WHATSAPP_URL}?text=${encodeURIComponent(message)}` : WHATSAPP_URL;
+
 export const BRAND_LOGO_URL =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuBqYasKG97JXTGnFBoDr54St0dDr4mL1HKRZxWog11AWBCRvFtFh3CTG32HgBV_h9TwbwXMvURBhcG7UMpwzVcix2E9WK_HEwAJ3iTEPjgW6_-23KDaWEiXevjOQHQQkMIMxX85-rW8WizvCk8buPCzKWWddamE_EImIDZcYjzeqS6ksNKYOGOcFxPcaIUYm8Np6ARh6a22hHGssBQR8wBlYvYOBoOIC-Jwznb821uo';
 
@@ -830,9 +843,9 @@ export const CONTACT_FAQS = [
   {
     id: 4,
     icon: 'payments',
-    question: 'هل يتوفر التقسيط عبر تابي وتمارا لشراء الطيور والأقفاص؟',
+    question: 'ما هي وسائل الدفع المتاحة لشراء المستلزمات وحجز الطيور؟',
     answer:
-      'نعم، يمكنك تقسيم قيمة فاتورتك للطيور النادرة أو الأقفاص الإيطالية والمستلزمات على 4 دفعات شهرية ميسرة بدون فوائد أو رسوم خفية عبر تابي (Tabby) وتمارا (Tamara) أو الدفع الفوري بمدى وApple Pay.',
+      'نوفر الدفع الإلكتروني الآمن عبر مدى وApple Pay وبطاقات VISA وMastercard، إضافة إلى التحويل البنكي والدفع المباشر في فرع الهفوف. أما الطيور النادرة فتُحجز عبر الواتساب مع مستشار النوادر لتأكيد السجل الطبي وموعد الاستلام قبل إتمام السداد.',
   },
   {
     id: 5,

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { SafeImage } from '../components/SafeImage';
+import { StockBadge } from '../components/StockBadge';
 import { useStore } from '../context/StoreContext';
 import {
   HERO_MACAW_URL,
@@ -7,8 +8,10 @@ import {
   HOME_TESTIMONIALS,
   STORE_CATEGORIES,
   TEAM_AND_FACILITIES,
+  WHATSAPP_URL,
 } from '../data/storeData';
 import { t } from '../i18n/translations';
+import { formatBrand, formatGender, formatTaming, getStockInfo } from '../lib/catalog';
 
 const FEATURED_BIRD_IDS = ['ksk-2024-09', 'mcw-bg-88', 'ckt-wh-04', 'cnr-sn-12'];
 const FEATURED_SUPPLY_IDS = [
@@ -53,6 +56,61 @@ const VIRTUAL_TOUR_ROOMS = [
   },
 ];
 
+interface CountdownTimerProps {
+  daysLabel: string;
+  hoursLabel: string;
+  minutesLabel: string;
+  secondsLabel: string;
+}
+
+/**
+ * Isolated so the one-second tick only re-renders the four countdown boxes
+ * instead of the whole home page tree.
+ */
+const CountdownTimer: React.FC<CountdownTimerProps> = React.memo(
+  ({ daysLabel, hoursLabel, minutesLabel, secondsLabel }) => {
+    const [countdown, setCountdown] = useState({ days: 2, hours: 14, minutes: 35, seconds: 22 });
+
+    useEffect(() => {
+      const timer = setInterval(() => {
+        setCountdown((prev) => {
+          if (prev.seconds > 0) return { ...prev, seconds: prev.seconds - 1 };
+          if (prev.minutes > 0) return { ...prev, minutes: prev.minutes - 1, seconds: 59 };
+          if (prev.hours > 0) return { ...prev, hours: prev.hours - 1, minutes: 59, seconds: 59 };
+          if (prev.days > 0) return { ...prev, days: prev.days - 1, hours: 23, minutes: 59, seconds: 59 };
+          return { days: 2, hours: 14, minutes: 35, seconds: 22 };
+        });
+      }, 1000);
+      return () => clearInterval(timer);
+    }, []);
+
+    const units = [
+      { label: daysLabel, value: countdown.days },
+      { label: hoursLabel, value: countdown.hours },
+      { label: minutesLabel, value: countdown.minutes },
+      { label: secondsLabel, value: countdown.seconds },
+    ];
+
+    return (
+      <>
+        {units.map((unit) => (
+          <div
+            key={unit.label}
+            className="bg-primary/60 border border-primary-fixed/20 rounded-xl px-3.5 py-2 text-center min-w-[64px]"
+          >
+            <p className="font-headline-sm text-xl text-secondary-fixed font-bold tabular-nums">
+              {String(unit.value).padStart(2, '0')}
+            </p>
+            <p className="font-label-sm text-label-sm text-primary-fixed-dim">{unit.label}</p>
+          </div>
+        ))}
+      </>
+    );
+  }
+);
+
+CountdownTimer.displayName = 'CountdownTimer';
+
 export const HomePage: React.FC = () => {
   const {
     lang,
@@ -65,24 +123,13 @@ export const HomePage: React.FC = () => {
   } = useStore();
 
   const dict = t[lang];
-  const [countdown, setCountdown] = useState({ days: 2, hours: 14, minutes: 35, seconds: 22 });
   const [virtualTourOpen, setVirtualTourOpen] = useState(false);
   const [activeTourIndex, setActiveTourIndex] = useState(0);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCountdown((prev) => {
-        if (prev.seconds > 0) return { ...prev, seconds: prev.seconds - 1 };
-        if (prev.minutes > 0) return { ...prev, minutes: prev.minutes - 1, seconds: 59 };
-        if (prev.hours > 0) return { ...prev, hours: prev.hours - 1, minutes: 59, seconds: 59 };
-        if (prev.days > 0) return { ...prev, days: prev.days - 1, hours: 23, minutes: 59, seconds: 59 };
-        return { days: 2, hours: 14, minutes: 35, seconds: 22 };
-      });
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
   const parrotsCount = catalog.filter((c) => c.segment === 'parrot').length;
+  const availableParrotsCount = catalog.filter(
+    (c) => c.segment === 'parrot' && getStockInfo(c).canPurchase
+  ).length;
   const featuredBirds = FEATURED_BIRD_IDS.map((id) => catalog.find((c) => c.id === id)).filter(
     (item): item is NonNullable<typeof item> => Boolean(item)
   );
@@ -90,6 +137,7 @@ export const HomePage: React.FC = () => {
     (item): item is NonNullable<typeof item> => Boolean(item)
   );
   const royalBundle = catalog.find((c) => c.id === 'royal-starter-bundle');
+  const heroBird = catalog.find((c) => c.id === 'mcw-sc-89');
 
   const copyCouponCode = () => {
     if (navigator.clipboard?.writeText) {
@@ -115,7 +163,7 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-tertiary text-secondary-fixed font-label-md text-label-md">
               <span className="w-2 h-2 rounded-full bg-secondary-container animate-pulse" />
-              <span>{dict.home.badge(parrotsCount)}</span>
+              <span>{dict.home.badge(availableParrotsCount)}</span>
             </div>
 
             <h1 className="font-display-lg text-display-lg text-surface-bright leading-tight">
@@ -184,15 +232,20 @@ export const HomePage: React.FC = () => {
                 alt="Scarlet Macaw VIP Parrot"
                 className="w-full h-[380px] sm:h-[460px] object-cover"
                 loading="eager"
+                fetchPriority="high"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-transparent to-transparent" />
               <div className="absolute bottom-5 right-5 left-5 flex flex-wrap items-end justify-between gap-4">
                 <div className="bg-surface-container-lowest/95 backdrop-blur-md text-on-surface p-4 rounded-2xl shadow-xl max-w-xs">
-                  <div className="flex items-center gap-2 text-secondary font-label-sm text-label-sm font-bold mb-1">
-                    <span className="material-symbols-outlined text-base material-symbols-filled">
-                      verified
-                    </span>
-                    <span>{lang === 'ar' ? 'متوفر للمعاينة بالهفوف' : 'Available in Al-Hofuf'}</span>
+                  <div className="mb-1">
+                    {heroBird ? (
+                      <StockBadge item={heroBird} lang={lang} />
+                    ) : (
+                      <span className="inline-flex items-center gap-2 text-secondary font-label-sm text-label-sm font-bold">
+                        <span className="material-symbols-outlined text-base material-symbols-filled">verified</span>
+                        {lang === 'ar' ? 'متوفر للمعاينة بالهفوف' : 'Available in Al-Hofuf'}
+                      </span>
+                    )}
                   </div>
                   <p className="font-headline-sm text-base font-bold text-primary">
                     {lang === 'ar' ? 'مكاو سكارليت سوبر جامبو' : 'Scarlet Macaw Super Jumbo'}
@@ -363,14 +416,13 @@ export const HomePage: React.FC = () => {
 
                   <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                     <div className="space-y-1.5">
-                      <div className="flex items-center justify-between gap-2 text-label-sm font-label-sm text-on-surface-variant">
-                        <span className="flex items-center gap-1 text-primary font-semibold">
-                          <span className="material-symbols-outlined text-sm text-secondary">
-                            verified
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <StockBadge item={bird} lang={lang} />
+                        {bird.age && (
+                          <span className="font-label-sm text-label-sm text-on-surface-variant tabular-nums">
+                            {bird.age}
                           </span>
-                          {bird.availabilityText}
-                        </span>
-                        <span className="tabular-nums">{bird.age}</span>
+                        )}
                       </div>
                       <button
                         type="button"
@@ -382,6 +434,18 @@ export const HomePage: React.FC = () => {
                       <p className="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
                         {bird.subtitle}
                       </p>
+                      <ul className="flex flex-wrap gap-1.5 pt-1">
+                        {[formatGender(bird.gender, lang), formatTaming(bird.tamingLevel, lang)]
+                          .filter(Boolean)
+                          .map((spec) => (
+                            <li
+                              key={spec}
+                              className="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant"
+                            >
+                              {spec}
+                            </li>
+                          ))}
+                      </ul>
                     </div>
 
                     <div className="pt-3 border-t border-surface-container-high space-y-3">
@@ -400,10 +464,16 @@ export const HomePage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => addToCart(bird.id, 1)}
-                          className="bg-primary hover:bg-tertiary text-on-primary font-label-md text-label-md font-bold py-2.5 px-3 rounded-xl transition-colors flex items-center justify-center gap-1"
+                          disabled={!getStockInfo(bird).canPurchase}
+                          title={!getStockInfo(bird).canPurchase ? dict.stock.reservedNote : undefined}
+                          className="bg-primary hover:bg-tertiary text-on-primary font-label-md text-label-md font-bold py-2.5 px-3 rounded-xl transition-colors flex items-center justify-center gap-1 disabled:bg-surface-container-high disabled:text-on-surface-variant disabled:cursor-not-allowed"
                         >
-                          <span className="material-symbols-outlined text-base">add_shopping_cart</span>
-                          <span>{dict.actions.bookNow}</span>
+                          <span className="material-symbols-outlined text-base">
+                            {getStockInfo(bird).canPurchase ? 'add_shopping_cart' : 'verified_user'}
+                          </span>
+                          <span>
+                            {getStockInfo(bird).canPurchase ? dict.actions.bookNow : dict.stock.reservedShort}
+                          </span>
                         </button>
                         <button
                           type="button"
@@ -435,27 +505,17 @@ export const HomePage: React.FC = () => {
                 {lang === 'ar' ? royalBundle.title : royalBundle.titleEn}
               </h2>
               <p className="font-body-md text-body-md text-primary-fixed-dim max-w-xl">
-                {royalBundle.description}
+                {dict.home.bundleDesc}
               </p>
 
               {/* Countdown */}
               <div className="flex flex-wrap items-center gap-3">
-                {[
-                  { label: dict.home.days, value: countdown.days },
-                  { label: dict.home.hours, value: countdown.hours },
-                  { label: dict.home.minutes, value: countdown.minutes },
-                  { label: dict.home.seconds, value: countdown.seconds },
-                ].map((unit) => (
-                  <div
-                    key={unit.label}
-                    className="bg-primary/60 border border-primary-fixed/20 rounded-xl px-3.5 py-2 text-center min-w-[64px]"
-                  >
-                    <p className="font-headline-sm text-xl text-secondary-fixed font-bold tabular-nums">
-                      {String(unit.value).padStart(2, '0')}
-                    </p>
-                    <p className="font-label-sm text-label-sm text-primary-fixed-dim">{unit.label}</p>
-                  </div>
-                ))}
+                <CountdownTimer
+                  daysLabel={dict.home.days}
+                  hoursLabel={dict.home.hours}
+                  minutesLabel={dict.home.minutes}
+                  secondsLabel={dict.home.seconds}
+                />
 
                 <button
                   type="button"
@@ -553,9 +613,12 @@ export const HomePage: React.FC = () => {
                     </span>
                   )}
                 </div>
-                <span className="font-label-sm text-label-sm text-secondary font-semibold">
-                  {item.brand || 'Bird Lovers'}
-                </span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-label-sm text-label-sm text-secondary font-semibold">
+                    {formatBrand(item.brand, lang) || 'Bird Lovers'}
+                  </span>
+                  <StockBadge item={item} lang={lang} />
+                </div>
                 <button
                   type="button"
                   onClick={() => navigateTo('product-details', { productId: item.id })}
@@ -582,7 +645,8 @@ export const HomePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => addToCart(item.id, 1)}
-                  className="bg-primary hover:bg-tertiary text-on-primary font-label-md text-label-md font-bold px-3.5 py-2.5 rounded-xl transition-colors flex items-center gap-1"
+                  disabled={!getStockInfo(item).canPurchase}
+                  className="bg-primary hover:bg-tertiary text-on-primary font-label-md text-label-md font-bold px-3.5 py-2.5 rounded-xl transition-colors flex items-center gap-1 disabled:bg-surface-container-high disabled:text-on-surface-variant disabled:cursor-not-allowed"
                 >
                   <span className="material-symbols-outlined text-base">add_shopping_cart</span>
                   <span>{dict.actions.addToCart}</span>
@@ -726,7 +790,7 @@ export const HomePage: React.FC = () => {
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <a
-              href="https://wa.me/966501234567"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-secondary-container hover:bg-secondary text-on-secondary-fixed hover:text-on-secondary font-label-lg text-label-lg font-bold px-6 py-3.5 rounded-xl transition-colors shadow-md"

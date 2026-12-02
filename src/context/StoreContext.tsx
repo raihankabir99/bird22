@@ -10,6 +10,7 @@ import {
   ToastMessage,
 } from '../types';
 import { INITIAL_CATALOG, INITIAL_CERTIFICATES, INITIAL_REVIEWS } from '../data/storeData';
+import { getStockInfo } from '../lib/catalog';
 
 interface StoreContextValue {
   currentRoute: PageRoute;
@@ -210,6 +211,24 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const item = catalog.find((p) => p.id === productId);
     if (!item) return;
 
+    const stock = getStockInfo(item);
+    if (!stock.canPurchase) {
+      showToast(
+        stock.state === 'reserved'
+          ? lang === 'ar'
+            ? 'هذا الطير محجوز مؤكد حالياً — تواصل مع المستشار لخيارات مشابهة'
+            : 'This bird is already reserved — contact our consultant for similar options'
+          : lang === 'ar'
+            ? 'نفدت الكمية حالياً من هذا المنتج'
+            : 'This product is currently out of stock',
+        'error'
+      );
+      return;
+    }
+
+    const maxQuantity = item.segment === 'supply' ? Math.max(1, item.stockCount) : 1;
+    const safeQuantity = Math.max(1, Math.min(qty, maxQuantity));
+
     setCart((prev) => {
       const existing = prev.find((c) => c.productId === productId);
       if (existing) {
@@ -217,10 +236,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           return prev;
         }
         return prev.map((c) =>
-          c.productId === productId ? { ...c, quantity: c.quantity + qty } : c
+          c.productId === productId
+            ? { ...c, quantity: Math.min(c.quantity + safeQuantity, maxQuantity) }
+            : c
         );
       }
-      return [...prev, { productId, quantity: qty }];
+      return [...prev, { productId, quantity: safeQuantity }];
     });
 
     showToast(
@@ -240,8 +261,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return;
     }
     const item = catalog.find((p) => p.id === productId);
-    if (item?.segment === 'parrot' && qty > 1) return;
-    setCart((prev) => prev.map((c) => (c.productId === productId ? { ...c, quantity: qty } : c)));
+    if (!item) return;
+    const maxQuantity = item.segment === 'supply' ? Math.max(1, item.stockCount) : 1;
+    const safeQuantity = Math.min(qty, maxQuantity);
+    setCart((prev) =>
+      prev.map((c) => (c.productId === productId ? { ...c, quantity: safeQuantity } : c))
+    );
   };
 
   const clearCart = () => {
@@ -285,17 +310,26 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const moveAllWishlistToCart = () => {
-    if (wishlistIds.length === 0) return;
+    const movable = wishlistIds.filter((id) => {
+      const item = catalog.find((p) => p.id === id);
+      return Boolean(item && getStockInfo(item).canPurchase);
+    });
+
+    if (movable.length === 0) {
+      showToast('لا توجد عناصر متاحة للإضافة حالياً في المفضلة', 'info');
+      return;
+    }
+
     setCart((prev) => {
       const next = [...prev];
-      wishlistIds.forEach((id) => {
+      movable.forEach((id) => {
         if (!next.find((c) => c.productId === id)) {
           next.push({ productId: id, quantity: 1 });
         }
       });
       return next;
     });
-    showToast(`تم نقل ${wishlistIds.length} عناصر إلى سلة المشتريات بنجاح`, 'success');
+    showToast(`تم نقل ${movable.length} عناصر إلى سلة المشتريات بنجاح`, 'success');
   };
 
   const addBirdRecord = (newBird: Omit<CatalogItem, 'id' | 'rating' | 'reviewsCount'>) => {

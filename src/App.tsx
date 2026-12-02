@@ -3,20 +3,47 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ToastContainer } from './components/ToastContainer';
 import { StoreProvider, useStore } from './context/StoreContext';
-import { AboutSanctuaryPage } from './pages/AboutSanctuaryPage';
-import { AdminDashboardPage } from './pages/AdminDashboardPage';
-import { AvianCareDnaPage } from './pages/AvianCareDnaPage';
-import { CartCheckoutPage } from './pages/CartCheckoutPage';
-import { CatalogPage } from './pages/CatalogPage';
-import { ContactUsPage } from './pages/ContactUsPage';
 import { HomePage } from './pages/HomePage';
-import { ProductDetailsPage } from './pages/ProductDetailsPage';
-import { WishlistPage } from './pages/WishlistPage';
+
+const AboutSanctuaryPage = lazy(() =>
+  import('./pages/AboutSanctuaryPage').then((m) => ({ default: m.AboutSanctuaryPage }))
+);
+const AdminDashboardPage = lazy(() =>
+  import('./pages/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage }))
+);
+const AvianCareDnaPage = lazy(() =>
+  import('./pages/AvianCareDnaPage').then((m) => ({ default: m.AvianCareDnaPage }))
+);
+const CartCheckoutPage = lazy(() =>
+  import('./pages/CartCheckoutPage').then((m) => ({ default: m.CartCheckoutPage }))
+);
+const CatalogPage = lazy(() =>
+  import('./pages/CatalogPage').then((m) => ({ default: m.CatalogPage }))
+);
+const ContactUsPage = lazy(() =>
+  import('./pages/ContactUsPage').then((m) => ({ default: m.ContactUsPage }))
+);
+const ProductDetailsPage = lazy(() =>
+  import('./pages/ProductDetailsPage').then((m) => ({ default: m.ProductDetailsPage }))
+);
+const WishlistPage = lazy(() =>
+  import('./pages/WishlistPage').then((m) => ({ default: m.WishlistPage }))
+);
+
+const RouteFallback: React.FC = () => (
+  <div
+    className="max-w-7xl mx-auto px-4 md:px-margin py-24 flex items-center justify-center text-primary"
+    role="status"
+    aria-live="polite"
+  >
+    <span className="material-symbols-outlined animate-spin text-3xl">progress_activity</span>
+  </div>
+);
 
 const AppRouter: React.FC = () => {
   const { currentRoute } = useStore();
@@ -24,7 +51,9 @@ const AppRouter: React.FC = () => {
   if (currentRoute === 'admin') {
     return (
       <>
-        <AdminDashboardPage />
+        <Suspense fallback={<RouteFallback />}>
+          <AdminDashboardPage />
+        </Suspense>
         <ToastContainer />
       </>
     );
@@ -60,7 +89,9 @@ const AppRouter: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface">
       <Header />
-      <main className="flex-1 w-full pt-40 sm:pt-44 bg-surface">{renderPage()}</main>
+      <main className="flex-1 w-full pt-28 md:pt-40 bg-surface">
+        <Suspense fallback={<RouteFallback />}>{renderPage()}</Suspense>
+      </main>
       <Footer />
       <ToastContainer />
     </div>

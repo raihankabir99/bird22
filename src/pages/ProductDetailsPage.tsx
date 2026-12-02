@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { SafeImage } from '../components/SafeImage';
+import { StockBadge } from '../components/StockBadge';
 import { useStore } from '../context/StoreContext';
+import { whatsappLink } from '../data/storeData';
 import { t } from '../i18n/translations';
+import { formatGender, getStockInfo } from '../lib/catalog';
 
 const CROSS_SELL_IDS = ['italian-cage-vip', 'java-playstand-lg', 'calcium-d3-500'];
 
@@ -39,7 +42,7 @@ export const ProductDetailsPage: React.FC = () => {
   const [revComment, setRevComment] = useState('');
 
   const isWishlisted = wishlistIds.includes(item.id);
-  const installment = Math.round((item.price / 4) * 100) / 100;
+  const stock = getStockInfo(item);
   const crossSellProducts = CROSS_SELL_IDS.map((id) => catalog.find((c) => c.id === id))
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
     .filter((p) => p.id !== item.id);
@@ -236,9 +239,7 @@ export const ProductDetailsPage: React.FC = () => {
         {/* Left/Purchase Panel (5 cols in RTL) */}
         <div className="lg:col-span-5 bg-surface-container-lowest rounded-3xl p-6 sm:p-8 border border-outline-variant/30 shadow-lg space-y-6 lg:sticky lg:top-44">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="px-3.5 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-bold">
-              {item.availabilityText}
-            </span>
+            <StockBadge item={item} lang={lang} size="md" />
             <span className="font-label-sm text-label-sm text-outline tabular-nums">
               {lang === 'ar' ? 'كود:' : 'Code:'} {item.ringNumber || item.code}
             </span>
@@ -258,7 +259,7 @@ export const ProductDetailsPage: React.FC = () => {
             </p>
           </div>
 
-          {/* Pricing + Tabby/Tamara */}
+          {/* Pricing */}
           <div className="bg-surface-container-low rounded-2xl p-4 space-y-2 border border-outline-variant/20">
             <div className="flex items-baseline justify-between">
               <div className="flex items-baseline gap-2">
@@ -276,13 +277,6 @@ export const ProductDetailsPage: React.FC = () => {
                 {lang === 'ar' ? 'شامل ضريبة القيمة المضافة' : 'VAT Included'}
               </span>
             </div>
-            <div className="flex items-center justify-between text-label-sm font-label-sm bg-surface-container-lowest p-2.5 rounded-xl border border-outline-variant/25">
-              <span className="text-on-surface-variant">
-                {lang === 'ar' ? 'أو قسّمها على 4 دفعات بقيمة' : 'Or split into 4 payments of'}{' '}
-                <strong className="text-primary tabular-nums">{installment.toLocaleString('en-US')} {lang === 'ar' ? 'ر.س' : 'SAR'}</strong>
-              </span>
-              <span className="font-bold text-secondary">Tabby • Tamara</span>
-            </div>
           </div>
 
           {/* Genetics & Specs Quick Grid */}
@@ -296,7 +290,7 @@ export const ProductDetailsPage: React.FC = () => {
             {item.gender && (
               <div className="p-3.5 rounded-xl bg-surface-container-low">
                 <span className="text-outline block text-label-sm">{lang === 'ar' ? 'الجنس (DNA)' : 'Gender (DNA)'}</span>
-                <strong className="text-primary">{item.gender}</strong>
+                <strong className="text-primary">{formatGender(item.gender, lang)}</strong>
               </div>
             )}
             {item.weight && (
@@ -346,19 +340,42 @@ export const ProductDetailsPage: React.FC = () => {
           <div className="space-y-3 pt-2">
             <button
               type="button"
+              disabled={!stock.canPurchase}
+              title={!stock.canPurchase ? dict.stock.reservedNote : undefined}
               onClick={() => {
                 addToCart(item.id, 1);
                 navigateTo('cart');
               }}
-              className="w-full bg-primary hover:bg-tertiary text-on-primary font-label-lg text-label-lg font-bold py-4 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2"
+              className="w-full bg-primary hover:bg-tertiary text-on-primary font-label-lg text-label-lg font-bold py-4 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 disabled:bg-surface-container-high disabled:text-on-surface-variant disabled:cursor-not-allowed disabled:shadow-none disabled:hover:bg-surface-container-high"
             >
-              <span className="material-symbols-outlined">shopping_bag</span>
+              <span className="material-symbols-outlined">
+                {stock.canPurchase ? 'shopping_bag' : 'verified_user'}
+              </span>
               <span>
-                {item.segment === 'parrot'
-                  ? (lang === 'ar' ? 'حجز وإتمام الاقتناء الآن' : 'Reserve & Complete Acquisition')
-                  : dict.actions.addToCart}
+                {!stock.canPurchase
+                  ? stock.state === 'reserved'
+                    ? dict.stock.reservedShort
+                    : dict.stock.soldOutShort
+                  : item.segment === 'parrot'
+                    ? (lang === 'ar' ? 'حجز وإتمام الاقتناء الآن' : 'Reserve & Complete Acquisition')
+                    : dict.actions.addToCart}
               </span>
             </button>
+
+            {!stock.canPurchase && (
+              <div className="space-y-2">
+                <p className="font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+                  {stock.state === 'reserved' ? dict.stock.reservedNote : dict.stock.out}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => navigateTo('contact-us')}
+                  className="w-full bg-surface-container border border-outline-variant/40 hover:border-primary text-primary font-label-md text-label-md font-bold py-3 rounded-xl transition-colors"
+                >
+                  {lang === 'ar' ? 'استفسر عن طير مشابه متاح' : 'Ask about a similar available bird'}
+                </button>
+              </div>
+            )}
 
             <div className="grid grid-cols-3 gap-2">
               <button
@@ -390,9 +407,9 @@ export const ProductDetailsPage: React.FC = () => {
               </button>
 
               <a
-                href={`https://wa.me/966501234567?text=${encodeURIComponent(
+                href={whatsappLink(
                   `السلام عليكم، أستفسر عن ${item.title} (${item.ringNumber || item.code})`
-                )}`}
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="py-2.5 px-3 rounded-xl bg-tertiary text-on-tertiary hover:bg-primary font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 transition-colors"

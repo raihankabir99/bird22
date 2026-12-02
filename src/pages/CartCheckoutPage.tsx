@@ -59,7 +59,6 @@ export const CartCheckoutPage: React.FC = () => {
     .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
 
   const includedVat = Math.round((cartTotal * 15) / 115);
-  const installment = Math.round((cartTotal / 4) * 100) / 100;
 
   const shippingLabelMap: Record<typeof shippingMethod, string> = {
     'hofuf-vip':
@@ -432,10 +431,6 @@ export const CartCheckoutPage: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-surface-container-low text-label-sm font-label-sm text-on-surface-variant">
-                  {lang === 'ar' ? 'متاح عبر تابي وتمارا:' : 'Available via Tabby & Tamara:'} <strong className="text-primary">4 {lang === 'ar' ? 'دفعات ×' : 'payments of'} {installment.toLocaleString('en-US')} {lang === 'ar' ? 'ر.س' : 'SAR'}</strong> {lang === 'ar' ? 'بدون فوائد' : 'interest-free'}
-                </div>
-
                 <button
                   type="button"
                   onClick={() => setStep(2)}
@@ -518,8 +513,8 @@ export const CartCheckoutPage: React.FC = () => {
 
             <div className="space-y-3 pt-2 border-t border-surface-container-high">
               <p className="font-label-lg text-label-lg font-bold text-primary">{dict.cart.paymentGateway}</p>
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                {['مدى mada', 'Apple Pay', 'VISA / MC', 'Tabby (4x)', 'Tamara (4x)'].map(
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {['مدى mada', 'Apple Pay', 'VISA / MC'].map(
                   (pm) => (
                     <button
                       key={pm}

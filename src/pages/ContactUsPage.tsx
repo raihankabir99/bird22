@@ -1,7 +1,15 @@
 import React, { useState } from 'react';
 import { SafeImage } from '../components/SafeImage';
 import { useStore } from '../context/StoreContext';
-import { CONTACT_FAQS, CONTACT_MAP_IMAGE_URL, TEAM_AND_FACILITIES } from '../data/storeData';
+import {
+  BUSINESS_EMAIL,
+  BUSINESS_PHONE_DISPLAY,
+  CONTACT_FAQS,
+  CONTACT_MAP_IMAGE_URL,
+  GOOGLE_MAPS_URL,
+  TEAM_AND_FACILITIES,
+  WHATSAPP_URL,
+} from '../data/storeData';
 import { t } from '../i18n/translations';
 
 export const ContactUsPage: React.FC = () => {
@@ -64,7 +72,7 @@ export const ContactUsPage: React.FC = () => {
         </div>
 
         <a
-          href="https://wa.me/966501234567"
+          href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 bg-secondary-container hover:bg-secondary text-on-secondary-fixed hover:text-on-secondary font-label-lg text-label-lg font-bold px-6 py-3.5 rounded-xl shadow-md transition-colors shrink-0"
@@ -199,10 +207,10 @@ export const ContactUsPage: React.FC = () => {
               {lang === 'ar' ? 'خدمة كبار الشخصيات عبر واتساب' : 'VIP Concierge via WhatsApp'}
             </h3>
             <p className="font-body-sm text-body-sm text-primary-fixed-dim" dir="ltr">
-              +966 50 966 4567
+              {BUSINESS_PHONE_DISPLAY}
             </p>
             <a
-              href="https://wa.me/966509664567"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-secondary-container hover:bg-secondary text-on-secondary-fixed hover:text-on-secondary font-label-md text-label-md font-bold px-4 py-2.5 rounded-xl transition-colors shadow-sm"
@@ -222,7 +230,7 @@ export const ContactUsPage: React.FC = () => {
               <div>
                 <p className="font-label-sm text-label-sm text-outline">{dict.contact.phoneUnified}</p>
                 <p className="font-label-lg text-label-lg text-primary font-bold tabular-nums" dir="ltr">
-                  013-5800000
+                  {BUSINESS_PHONE_DISPLAY}
                 </p>
               </div>
             </div>
@@ -233,8 +241,8 @@ export const ContactUsPage: React.FC = () => {
               </div>
               <div>
                 <p className="font-label-sm text-label-sm text-outline">{dict.contact.emailOfficial}</p>
-                <p className="font-label-lg text-label-lg text-primary font-bold">
-                  care@birdlovers-ksa.com
+                <p className="font-label-lg text-label-lg text-primary font-bold" dir="ltr">
+                  {BUSINESS_EMAIL}
                 </p>
               </div>
             </div>
@@ -292,11 +300,20 @@ export const ContactUsPage: React.FC = () => {
           </div>
         </div>
         <div className="lg:col-span-6 h-72 sm:h-80 rounded-2xl overflow-hidden">
-          <SafeImage
-            src={CONTACT_MAP_IMAGE_URL}
-            alt="Al-Hofuf Showroom Map Location"
-            className="w-full h-full object-cover"
-          />
+          <a
+            href={GOOGLE_MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={lang === 'ar' ? 'فتح موقع المعرض على خرائط جوجل' : 'Open showroom location in Google Maps'}
+            title={lang === 'ar' ? 'فتح الموقع على خرائط جوجل' : 'Open in Google Maps'}
+            className="block w-full h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary"
+          >
+            <SafeImage
+              src={CONTACT_MAP_IMAGE_URL}
+              alt="Al-Hofuf Showroom Map Location"
+              className="w-full h-full object-cover"
+            />
+          </a>
         </div>
       </section>
 

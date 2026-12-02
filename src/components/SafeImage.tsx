@@ -6,6 +6,7 @@ interface SafeImageProps {
   className?: string;
   fallbackIcon?: string;
   loading?: 'lazy' | 'eager';
+  fetchPriority?: 'high' | 'low' | 'auto';
 }
 
 export const SafeImage: React.FC<SafeImageProps> = ({
@@ -14,6 +15,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   className = '',
   fallbackIcon = 'flutter_dash',
   loading = 'lazy',
+  fetchPriority,
 }) => {
   const [failed, setFailed] = useState(false);
 
@@ -42,6 +44,8 @@ export const SafeImage: React.FC<SafeImageProps> = ({
       onError={() => setFailed(true)}
       className={className}
       loading={loading}
+      decoding="async"
+      fetchPriority={fetchPriority}
     />
   );
 };
