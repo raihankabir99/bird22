@@ -9,6 +9,7 @@ import {
   getStockInfo,
   sortCatalog,
 } from '../lib/catalog';
+import { emit } from './useAnalytics';
 
 type LocalFilters = Omit<CatalogFilters, 'category' | 'query'>;
 
@@ -75,6 +76,7 @@ export function useCatalogFilters() {
       setLocal((prev) => ({ ...prev, ...rest }));
     }
     setPage(1);
+    emit('catalog_filter_apply', 'filter: category', undefined);
   };
 
   const toggleArray = (key: 'species' | 'brands', value: string) => {
@@ -94,11 +96,13 @@ export function useCatalogFilters() {
     setLocal(DEFAULT_LOCAL);
     setSortBy('featured');
     setPage(1);
+    emit('catalog_filter_reset', 'filters reset to defaults', undefined);
   };
 
   const changeSort = (next: SortOption) => {
     setSortBy(next);
     setPage(1);
+    emit('catalog_sort_change', `sort=${next}`, undefined);
   };
 
   return {

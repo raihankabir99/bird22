@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { SafeImage } from '../components/SafeImage';
 import { StockBadge } from '../components/StockBadge';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { useStore } from '../context/StoreContext';
 import {
   HERO_MACAW_URL,
@@ -11,7 +12,16 @@ import {
   WHATSAPP_URL,
 } from '../data/storeData';
 import { t } from '../i18n/translations';
-import { formatBrand, formatGender, formatTaming, getStockInfo } from '../lib/catalog';
+import {
+  formatBrand,
+  formatGender,
+  formatTaming,
+  getStockInfo,
+  itemAge,
+  itemBadgeText,
+  itemSubtitle,
+  selectHeroBird,
+} from '../lib/catalog';
 
 const FEATURED_BIRD_IDS = ['ksk-2024-09', 'mcw-bg-88', 'ckt-wh-04', 'cnr-sn-12'];
 const FEATURED_SUPPLY_IDS = [
@@ -26,8 +36,8 @@ const VIRTUAL_TOUR_ROOMS = [
     id: 'macaw',
     titleAr: 'جناح المكاو والنوادر الملكية',
     titleEn: 'Royal Macaw & Rare Parrots Pavilion',
-    subtitleAr: 'درجة حرارة ثابتة 24°C ورطوبة استوائية 58%',
-    subtitleEn: 'Stable 24°C temperature & 58% tropical humidity',
+    subtitleAr: 'بيئة مكيّفة مخصصة لعرض النوادر',
+    subtitleEn: 'Climate-controlled environment for rare specimens',
     image: TEAM_AND_FACILITIES.showroomMacaw,
   },
   {
@@ -42,16 +52,16 @@ const VIRTUAL_TOUR_ROOMS = [
     id: 'lounge',
     titleAr: 'ردهة الاستقبال والضيافة بالأحساء',
     titleEn: 'Al-Ahsa Reception & Hospitality Lounge',
-    subtitleAr: 'معاينة خاصة بالقهوة السعودية ومراجعة شهادات DNA',
-    subtitleEn: 'Private viewing with Saudi coffee & DNA certificate review',
+    subtitleAr: 'معاينة خاصة بالقهوة السعودية ومراجعة الوثائق المتاحة',
+    subtitleEn: 'Private viewing with Saudi coffee & available document review',
     image: TEAM_AND_FACILITIES.facilityLounge,
   },
   {
     id: 'lab',
-    titleAr: 'المختبر البيطري ووحدة PCR',
-    titleEn: 'Veterinary Laboratory & PCR Suite',
-    subtitleAr: 'فحوصات مخبرية شاملة لفيروسات PBFD و APV وتوثيق الحجول',
-    subtitleEn: 'Comprehensive PCR viral screening & leg band documentation',
+    titleAr: 'وحدة العناية والفحص',
+    titleEn: 'Care & Screening Room',
+    subtitleAr: 'مكان مخصص لعرض تقارير الفحص والوثائق المتاحة لكل طير',
+    subtitleEn: 'Dedicated space to review available reports and documents per bird',
     image: TEAM_AND_FACILITIES.showroomLab,
   },
 ];
@@ -137,7 +147,8 @@ export const HomePage: React.FC = () => {
     (item): item is NonNullable<typeof item> => Boolean(item)
   );
   const royalBundle = catalog.find((c) => c.id === 'royal-starter-bundle');
-  const heroBird = catalog.find((c) => c.id === 'mcw-sc-89');
+  // The hero rotates daily across available/reservable birds.
+  const heroBird = selectHeroBird(catalog, lang);
 
   const copyCouponCode = () => {
     if (navigator.clipboard?.writeText) {
@@ -176,32 +187,23 @@ export const HomePage: React.FC = () => {
               {dict.home.heroDesc}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => navigateTo('rare-birds')}
-                className="inline-flex items-center gap-2 bg-secondary-container hover:bg-secondary text-on-secondary-fixed hover:text-on-secondary font-label-lg text-label-lg font-bold px-6 py-3.5 rounded-xl transition-all shadow-lg"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-secondary-container hover:bg-secondary text-on-secondary-fixed hover:text-on-secondary font-label-lg text-label-lg font-bold px-6 py-3.5 rounded-xl transition-all shadow-lg"
               >
                 <span className="material-symbols-outlined">pets</span>
                 <span>{dict.home.browseParrots}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigateTo('food-and-nutrition')}
-                className="inline-flex items-center gap-2 bg-tertiary hover:bg-primary-container text-surface-bright font-label-lg text-label-lg font-semibold px-6 py-3.5 rounded-xl border border-primary-fixed/30 transition-all"
-              >
-                <span className="material-symbols-outlined">inventory_2</span>
-                <span>{dict.home.shopSupplies}</span>
               </button>
 
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-surface-bright/10 hover:bg-surface-bright/20 text-surface-bright font-label-lg text-label-lg font-semibold px-6 py-3.5 rounded-xl border border-surface-bright/30 transition-all backdrop-blur-sm"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-surface-bright/10 hover:bg-surface-bright/20 text-surface-bright font-label-lg text-label-lg font-semibold px-6 py-3.5 rounded-xl border border-surface-bright/30 transition-all backdrop-blur-sm"
               >
-                <span className="material-symbols-outlined">chat</span>
+                <WhatsAppIcon className="w-5 h-5" />
                 <span>{lang === 'ar' ? 'تواصل واتساب' : 'Contact on WhatsApp'}</span>
               </a>
             </div>
@@ -234,20 +236,23 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Hero Visual */}
+          {/* Hero Visual — shows an available bird, never a reserved one */}
           <div className="lg:col-span-6 relative">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-tertiary-container bg-tertiary">
               <SafeImage
-                src={HERO_MACAW_URL}
-                alt="Scarlet Macaw VIP Parrot"
+                src={heroBird?.image ?? HERO_MACAW_URL}
+                alt={
+                  heroBird?.imageAlt ??
+                  (lang === 'ar' ? 'ببغاء معروض في صالة الهفوف بالأحساء' : 'Parrot on display at the Al-Hofuf showroom')
+                }
                 className="w-full h-[380px] sm:h-[460px] object-cover"
                 loading="eager"
                 fetchPriority="high"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-transparent to-transparent" />
-              <div className="absolute bottom-5 right-5 left-5 flex flex-wrap items-end justify-between gap-4">
-                <div className="bg-surface-container-lowest/95 backdrop-blur-md text-on-surface p-4 rounded-2xl shadow-xl max-w-xs">
-                  <div className="mb-1">
+              <div className="absolute bottom-5 right-5 left-5">
+                <div className="bg-surface-container-lowest/95 backdrop-blur-md text-on-surface p-4 rounded-2xl shadow-xl w-full max-w-md space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     {heroBird ? (
                       <StockBadge item={heroBird} lang={lang} />
                     ) : (
@@ -256,24 +261,43 @@ export const HomePage: React.FC = () => {
                         {lang === 'ar' ? 'متوفر للمعاينة بالهفوف' : 'Available in Al-Hofuf'}
                       </span>
                     )}
+                    {heroBird?.ringNumber && (
+                      <span
+                        className="font-label-sm text-label-sm text-on-surface-variant tabular-nums"
+                        dir="ltr"
+                        title={lang === 'ar' ? 'رقم الحجل' : 'Leg band number'}
+                      >
+                        {heroBird.ringNumber}
+                      </span>
+                    )}
                   </div>
-                  <p className="font-headline-sm text-base font-bold text-primary">
-                    {lang === 'ar' ? 'مكاو سكارليت سوبر جامبو' : 'Scarlet Macaw Super Jumbo'}
+                  <p className="font-headline-sm text-base font-bold text-primary line-clamp-2">
+                    {heroBird
+                      ? lang === 'ar'
+                        ? heroBird.title
+                        : heroBird.titleEn
+                      : lang === 'ar'
+                        ? 'ببغاء معروض في صالة الهفوف'
+                        : 'Parrot on display in Al-Hofuf'}
                   </p>
-                  <p className="font-label-md text-label-md text-on-surface-variant mt-0.5 tabular-nums">
-                    {lang === 'ar' ? 'حجل ليزري KSA-2024-MC89 • شهادة ألمانية' : 'Laser Band KSA-2024-MC89 • German Cert'}
-                  </p>
+                  {heroBird && (
+                    <p className="font-label-md text-label-md text-on-surface-variant" dir="auto">
+                      {[itemAge(heroBird, lang), formatGender(heroBird.gender, lang)].filter(Boolean).join(' • ')}
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      heroBird && navigateTo('product-details', { productId: heroBird.id })
+                    }
+                    className="w-full bg-secondary-container text-on-secondary-fixed hover:bg-secondary hover:text-on-secondary font-label-md text-label-md font-bold px-4 py-2.5 rounded-xl shadow-md transition-colors flex items-center justify-center gap-1.5"
+                  >
+                    <span>{dict.actions.details}</span>
+                    <span className={`material-symbols-outlined text-base ${lang === 'ar' ? 'rotate-180' : ''}`}>
+                      arrow_forward
+                    </span>
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => navigateTo('product-details', { productId: 'mcw-sc-89' })}
-                  className="bg-secondary-container text-on-secondary-fixed hover:bg-secondary hover:text-on-secondary font-label-md text-label-md font-bold px-4 py-2.5 rounded-xl shadow-lg transition-colors flex items-center gap-1.5"
-                >
-                  <span>{lang === 'ar' ? 'عرض البطاقة الطبية' : 'View Medical Card'}</span>
-                  <span className={`material-symbols-outlined text-base ${lang === 'ar' ? 'rotate-180' : ''}`}>
-                    arrow_forward
-                  </span>
-                </button>
               </div>
             </div>
           </div>
@@ -286,7 +310,7 @@ export const HomePage: React.FC = () => {
           {[
             { icon: 'verified_user', title: dict.home.trust1Title, sub: dict.home.trust1Sub },
             { icon: 'biotech', title: dict.home.trust2Title, sub: dict.home.trust2Sub },
-            { icon: 'ac_unit', title: dict.home.trust3Title, sub: dict.home.trust3Sub },
+            { icon: 'local_shipping', title: dict.home.trust3Title, sub: dict.home.trust3Sub },
             { icon: 'credit_score', title: dict.home.trust4Title, sub: dict.home.trust4Sub },
           ].map((item) => (
             <div key={item.title} className="flex items-center gap-3.5 p-2">
@@ -313,16 +337,26 @@ export const HomePage: React.FC = () => {
               {dict.home.categoriesTitle}
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={() => navigateTo('catalog', { category: 'all' })}
-            className="inline-flex items-center gap-1.5 text-primary hover:text-secondary font-label-lg text-label-lg font-bold transition-colors"
-          >
-            <span>{dict.home.allCatalogBtn}</span>
-            <span className={`material-symbols-outlined text-lg ${lang === 'ar' ? 'rotate-180' : ''}`}>
-              arrow_forward
-            </span>
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => navigateTo('food-and-nutrition')}
+              className="inline-flex items-center gap-1.5 bg-surface-container hover:bg-surface-container-high text-primary font-label-lg text-label-lg font-bold px-4 py-2.5 rounded-xl transition-colors"
+            >
+              <span className="material-symbols-outlined text-lg">inventory_2</span>
+              <span>{dict.home.shopSupplies}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTo('catalog', { category: 'all' })}
+              className="inline-flex items-center gap-1.5 text-primary hover:text-secondary font-label-lg text-label-lg font-bold transition-colors"
+            >
+              <span>{dict.home.allCatalogBtn}</span>
+              <span className={`material-symbols-outlined text-lg ${lang === 'ar' ? 'rotate-180' : ''}`}>
+                arrow_forward
+              </span>
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
@@ -344,7 +378,7 @@ export const HomePage: React.FC = () => {
                 {lang === 'ar' ? cat.title : cat.titleEn}
               </h3>
               <p className="font-label-sm text-label-sm text-on-surface-variant mt-1 line-clamp-1">
-                {cat.subtitle}
+                {lang === 'ar' ? cat.subtitle : cat.subtitleEn}
               </p>
             </button>
           ))}
@@ -396,9 +430,9 @@ export const HomePage: React.FC = () => {
                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                       />
                     </button>
-                    {bird.badgeText && (
+                    {itemBadgeText(bird, lang) && (
                       <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-primary/90 text-secondary-fixed font-label-sm text-label-sm font-bold backdrop-blur-sm">
-                        {bird.badgeText}
+                        {itemBadgeText(bird, lang)}
                       </span>
                     )}
                     <button
@@ -430,7 +464,7 @@ export const HomePage: React.FC = () => {
                         <StockBadge item={bird} lang={lang} />
                         {bird.age && (
                           <span className="font-label-sm text-label-sm text-on-surface-variant tabular-nums">
-                            {bird.age}
+                            {itemAge(bird, lang)}
                           </span>
                         )}
                       </div>
@@ -441,8 +475,8 @@ export const HomePage: React.FC = () => {
                       >
                         {lang === 'ar' ? bird.title : bird.titleEn}
                       </button>
-                      <p className="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
-                        {bird.subtitle}
+                      <p className="font-body-sm text-body-sm text-on-surface-variant line-clamp-2" dir="auto">
+                        {itemSubtitle(bird, lang)}
                       </p>
                       <ul className="flex flex-wrap gap-1.5 pt-1">
                         {[formatGender(bird.gender, lang), formatTaming(bird.tamingLevel, lang)]
@@ -466,8 +500,8 @@ export const HomePage: React.FC = () => {
                             {lang === 'ar' ? 'ر.س' : 'SAR'}
                           </span>
                         </span>
-                        <span className="font-label-sm text-label-sm text-secondary font-semibold">
-                          {bird.dnaCertified ? (lang === 'ar' ? 'شامل DNA' : 'DNA Verified') : ''}
+                        <span className="font-label-sm text-label-sm text-secondary font-semibold text-end">
+                          {lang === 'ar' ? 'وثائق عند الطلب' : 'Docs on request'}
                         </span>
                       </div>
                       <div className="grid grid-cols-2 gap-2">
@@ -617,15 +651,15 @@ export const HomePage: React.FC = () => {
                       className="w-full h-full object-cover hover:scale-105 transition-transform"
                     />
                   </button>
-                  {item.badgeText && (
+                  {itemBadgeText(item, lang) && (
                     <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-md bg-secondary text-on-secondary font-label-sm text-label-sm font-bold">
-                      {item.badgeText}
+                      {itemBadgeText(item, lang)}
                     </span>
                   )}
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-label-sm text-label-sm text-secondary font-semibold">
-                    {formatBrand(item.brand, lang) || 'Bird Lovers'}
+                    {formatBrand(item.brand, lang) || 'PetNestle'}
                   </span>
                   <StockBadge item={item} lang={lang} />
                 </div>
@@ -636,8 +670,8 @@ export const HomePage: React.FC = () => {
                 >
                   {lang === 'ar' ? item.title : item.titleEn}
                 </button>
-                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1 line-clamp-2">
-                  {item.subtitle}
+                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1 line-clamp-2" dir="auto">
+                  {itemSubtitle(item, lang)}
                 </p>
               </div>
 
@@ -674,23 +708,23 @@ export const HomePage: React.FC = () => {
             {[
               {
                 icon: 'medical_services',
-                title: lang === 'ar' ? 'إشراف بيطري متواصل' : 'Continuous Vet Care',
-                desc: lang === 'ar' ? 'طبيب بيطري مقيم يفحص كل طير دورياً قبل العرض وبعد التسليم.' : 'Resident veterinarian examines each bird periodically.',
+                title: lang === 'ar' ? 'معاينة قبل الحجز' : 'View Before You Reserve',
+                desc: lang === 'ar' ? 'يمكنك معاينة الطير ومناقشة وثائقه مع الفريق قبل الحجز.' : 'Examine the bird and discuss its documents with our team before reserving.',
               },
               {
                 icon: 'qr_code_2',
-                title: lang === 'ar' ? 'حجول رسمية وشهادات DNA' : 'Official Rings & DNA',
-                desc: lang === 'ar' ? 'توثيق رقمي فوري لنتائج الجينات وفيروسات PBFD و APV.' : 'Instant digital documentation of genetic results.',
+                title: lang === 'ar' ? 'حجول ووثائق متاحة' : 'Rings & Documents',
+                desc: lang === 'ar' ? 'اطلب عرض الوثائق والفحوص المتاحة لكل طير.' : 'Ask to review the documents and screening available for each bird.',
               },
               {
                 icon: 'local_shipping',
-                title: lang === 'ar' ? 'شحن مكيف لجميع المناطق' : 'Climate-Controlled Fleet',
-                desc: lang === 'ar' ? 'سيارات مجهزة من الهفوف إلى الرياض وجدة والدمام والخبر.' : 'Specialized vans from Al-Hofuf to Riyadh and Jeddah.',
+                title: lang === 'ar' ? 'توصيل يُنسَّق معك' : 'Coordinated Delivery',
+                desc: lang === 'ar' ? 'استلام من صالة الهفوف أو توصيل حسب المدينة والطلب.' : 'Showroom pickup in Al-Hofuf or delivery arranged per city and order.',
               },
               {
                 icon: 'support_agent',
                 title: lang === 'ar' ? 'متابعة ما بعد الاقتناء' : 'Post-Purchase Support',
-                desc: lang === 'ar' ? 'استشارات مجانية لتطوير النطق والتغذية والترويض.' : 'Complimentary guidance for speech development and nutrition.',
+                desc: lang === 'ar' ? 'إرشادات تغذية وترويض من فريق المعرض عبر واتساب.' : 'Nutrition and taming guidance from our team on WhatsApp.',
               },
             ].map((adv) => (
               <div
@@ -714,6 +748,15 @@ export const HomePage: React.FC = () => {
               <h2 className="font-headline-lg text-headline-lg text-primary mt-1">
                 {dict.home.advantagesTitle}
               </h2>
+            </div>
+
+            <div className="max-w-3xl mx-auto rounded-2xl bg-secondary-fixed/40 border border-secondary/30 p-3.5 flex items-start gap-2.5">
+              <span className="material-symbols-outlined text-secondary shrink-0">info</span>
+              <p className="font-label-md text-label-md text-on-secondary-fixed leading-relaxed">
+                {lang === 'ar'
+                  ? 'التقييمات أدناه نماذج توضيحية لعرض شكل القسم فقط، وليست تقييمات موثقة؛ تُستبدل بتقييمات حقيقية بعد الإطلاق.'
+                  : 'The reviews below are illustrative samples showing the section layout only, not verified testimonials; they will be replaced with genuine reviews after launch.'}
+              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -782,7 +825,7 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-6 relative h-80 lg:h-full min-h-[320px]">
             <SafeImage
               src={HOFUF_MAP_IMAGE_URL}
-              alt="Al Hofuf Sanctuary Map Location"
+              alt={lang === 'ar' ? 'موقع صالة العرض في الهفوف بالأحساء' : 'Showroom location in Al-Hofuf, Al-Ahsa'}
               className="w-full h-full object-cover"
             />
           </div>
@@ -805,7 +848,7 @@ export const HomePage: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-secondary-container hover:bg-secondary text-on-secondary-fixed hover:text-on-secondary font-label-lg text-label-lg font-bold px-6 py-3.5 rounded-xl transition-colors shadow-md"
             >
-              <span className="material-symbols-outlined">chat</span>
+              <WhatsAppIcon className="w-5 h-5" />
               <span>{dict.home.whatsappCta}</span>
             </a>
             <button

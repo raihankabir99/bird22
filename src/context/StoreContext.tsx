@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { emit } from '../hooks/useAnalytics';
 import {
   BookingInquiry,
   CartItem,
@@ -59,6 +60,26 @@ interface StoreContextValue {
 const StoreContext = createContext<StoreContextValue | undefined>(undefined);
 
 const STORAGE_KEY = 'bird_lovers_store_v1';
+const LANG_STORAGE_KEY = 'bird_lovers_lang_v1';
+
+/**
+ * Pick the initial language: a saved manual choice wins; otherwise follow the
+ * browser's preferred language (Arabic -> ar/RTL, anything else -> en/LTR).
+ */
+function detectInitialLang(): 'ar' | 'en' {
+  try {
+    const saved = localStorage.getItem(LANG_STORAGE_KEY);
+    if (saved === 'ar' || saved === 'en') return saved;
+  } catch {
+    // localStorage can be unavailable (private mode / blocked cookies)
+  }
+
+  const preferred =
+    typeof navigator !== 'undefined'
+      ? navigator.languages?.[0] || navigator.language || ''
+      : '';
+  return preferred.toLowerCase().startsWith('ar') ? 'ar' : 'en';
+}
 
 interface PersistedState {
   cart: CartItem[];
@@ -125,7 +146,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [selectedProductId, setSelectedProductId] = useState<string>('ksk-2024-09');
   const [catalogCategoryFilter, setCatalogCategoryFilter] = useState<ItemCategory | 'all' | 'special-offers'>('all');
   const [globalSearchQuery, setGlobalSearchQuery] = useState<string>('');
-  const [lang, setLang] = useState<'ar' | 'en'>('ar');
+  const [lang, setLang] = useState<'ar' | 'en'>(detectInitialLang);
 
   const [catalog, setCatalog] = useState<CatalogItem[]>(initial.catalog);
   const [certificates, setCertificates] = useState<DnaCertificate[]>(initial.certificates);
@@ -197,11 +218,15 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const toggleLang = () => {
-    setLang((prev) => {
-      const next = prev === 'ar' ? 'en' : 'ar';
-      showToast(next === 'en' ? 'Switched display labels to English' : 'تم التبديل إلى اللغة العربية', 'info');
-      return next;
-    });
+    const next = lang === 'ar' ? 'en' : 'ar';
+    setLang(next);
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage quota issues
+    }
+    emit('lang_switch', `switched to ${next}`, undefined);
+    showToast(next === 'en' ? 'Switched display labels to English' : 'تم التبديل إلى اللغة العربية', 'info');
   };
 
   const addToCart = (productId: string, qty = 1) => {

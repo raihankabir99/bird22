@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { SafeImage } from '../components/SafeImage';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { useStore } from '../context/StoreContext';
 import {
   BUSINESS_EMAIL,
@@ -77,7 +78,7 @@ export const ContactUsPage: React.FC = () => {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 bg-secondary-container hover:bg-secondary text-on-secondary-fixed hover:text-on-secondary font-label-lg text-label-lg font-bold px-6 py-3.5 rounded-xl shadow-md transition-colors shrink-0"
         >
-          <span className="material-symbols-outlined">chat</span>
+          <WhatsAppIcon className="w-5 h-5" />
           <span>{dict.contact.whatsappVip}</span>
         </a>
       </section>
@@ -201,7 +202,7 @@ export const ContactUsPage: React.FC = () => {
               <span className="font-label-sm text-label-sm text-secondary-fixed font-bold">
                 {dict.contact.directChannels}
               </span>
-              <span className="material-symbols-outlined text-secondary-fixed">chat</span>
+              <WhatsAppIcon className="w-5 h-5 text-secondary-fixed" />
             </div>
             <h3 className="font-headline-sm text-xl font-bold text-surface-bright">
               {lang === 'ar' ? 'خدمة كبار الشخصيات عبر واتساب' : 'VIP Concierge via WhatsApp'}
@@ -269,7 +270,7 @@ export const ContactUsPage: React.FC = () => {
                 {dict.contact.guaranteeStamp}
               </p>
               <p className="font-label-sm text-label-sm text-on-surface-variant">
-                {lang === 'ar' ? 'استشارات مجانية مدى الحياة لجميع مقتني طيورنا.' : 'Lifetime complimentary consultations for all sanctuary owners.'}
+                {lang === 'ar' ? 'فريق المعرض متاح للإجابة عن استفساراتك بعد الاقتناء عبر واتساب.' : 'Our team is available for your post-purchase questions on WhatsApp.'}
               </p>
             </div>
           </div>
@@ -280,17 +281,17 @@ export const ContactUsPage: React.FC = () => {
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-surface-container-lowest rounded-3xl p-6 sm:p-10 border border-outline-variant/30 shadow-sm">
         <div className="lg:col-span-6 space-y-4">
           <span className="font-label-md text-label-md text-secondary font-bold">
-            {lang === 'ar' ? 'عنوان المعرض الرئيسي بالأحساء' : 'Main Showroom Address in Al-Ahsa'}
+            {lang === 'ar' ? 'عنوان المعرض والمعالم القريبة' : 'Showroom Address & Nearby Landmarks'}
           </span>
           <h2 className="font-headline-md text-2xl text-primary font-bold">
             {dict.contact.mapTitle}
           </h2>
           <div className="grid grid-cols-2 gap-3.5">
             {[
-              { title: lang === 'ar' ? 'جامعة الملك فيصل' : 'King Faisal University', dist: lang === 'ar' ? '4 دقائق' : '4 mins' },
-              { title: lang === 'ar' ? 'الأحساء مول' : 'Al-Ahsa Mall', dist: lang === 'ar' ? '6 دقائق' : '6 mins' },
-              { title: lang === 'ar' ? 'قصر إبراهيم التاريخي' : 'Ibrahim Historical Palace', dist: lang === 'ar' ? '8 دقائق' : '8 mins' },
-              { title: lang === 'ar' ? 'طريق الظهران السريع' : 'Dhahran Highway', dist: lang === 'ar' ? '5 دقائق' : '5 mins' },
+              { title: lang === 'ar' ? 'جامعة الملك فيصل' : 'King Faisal University', dist: lang === 'ar' ? 'قريب من المعرض' : 'Near the showroom' },
+              { title: lang === 'ar' ? 'الأحساء مول' : 'Al-Ahsa Mall', dist: lang === 'ar' ? 'قريب من المعرض' : 'Near the showroom' },
+              { title: lang === 'ar' ? 'قصر إبراهيم التاريخي' : 'Ibrahim Historical Palace', dist: lang === 'ar' ? 'قريب من المعرض' : 'Near the showroom' },
+              { title: lang === 'ar' ? 'طريق الظهران السريع' : 'Dhahran Highway', dist: lang === 'ar' ? 'قريب من المعرض' : 'Near the showroom' },
             ].map((lm) => (
               <div key={lm.title} className="p-3.5 rounded-xl bg-surface-container-low">
                 <p className="font-label-md text-label-md text-primary font-bold">{lm.title}</p>
@@ -299,21 +300,33 @@ export const ContactUsPage: React.FC = () => {
             ))}
           </div>
         </div>
-        <div className="lg:col-span-6 h-72 sm:h-80 rounded-2xl overflow-hidden">
-          <a
-            href={GOOGLE_MAPS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={lang === 'ar' ? 'فتح موقع المعرض على خرائط جوجل' : 'Open showroom location in Google Maps'}
-            title={lang === 'ar' ? 'فتح الموقع على خرائط جوجل' : 'Open in Google Maps'}
-            className="block w-full h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary"
-          >
-            <SafeImage
-              src={CONTACT_MAP_IMAGE_URL}
-              alt="Al-Hofuf Showroom Map Location"
-              className="w-full h-full object-cover"
-            />
-          </a>
+        <div className="lg:col-span-6 h-72 sm:h-80 rounded-2xl overflow-hidden relative">
+          <SafeImage
+            src={CONTACT_MAP_IMAGE_URL}
+            alt={
+              lang === 'ar'
+                ? 'خريطة موقع صالة العرض في المزروعية بالهفوف'
+                : 'Map of the showroom location in Al Mazrouyah, Al-Hofuf'
+            }
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-x-3 bottom-3 bg-surface-container-lowest/95 backdrop-blur-md rounded-xl p-2.5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-primary font-bold">
+              <span className="material-symbols-outlined text-base text-secondary">location_on</span>
+              {lang === 'ar' ? 'المزروعية، الهفوف' : 'Al Mazrouyah, Al-Hofuf'}
+            </span>
+            <a
+              href={GOOGLE_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 min-h-11 bg-primary hover:bg-tertiary text-on-primary font-label-sm text-label-sm font-bold px-4 py-2 rounded-lg transition-colors"
+            >
+              <span>{lang === 'ar' ? 'افتح الموقع في خرائط جوجل' : 'Open in Google Maps'}</span>
+              <span className={`material-symbols-outlined text-base ${lang === 'ar' ? 'rotate-180' : ''}`}>
+                arrow_forward
+              </span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -330,9 +343,12 @@ export const ContactUsPage: React.FC = () => {
           >
             <SafeImage src={snap.img} alt={snap.title} className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-transparent to-transparent" />
-            <p className="absolute bottom-4 right-4 font-headline-sm text-base text-surface-bright font-bold">
-              {snap.title}
-            </p>
+            <div className="absolute bottom-4 right-4 left-4 flex items-end justify-between gap-2">
+              <p className="font-headline-sm text-base text-surface-bright font-bold">{snap.title}</p>
+              <span className="shrink-0 px-2 py-0.5 rounded bg-surface-bright/15 text-surface-bright font-label-sm text-label-sm backdrop-blur-sm">
+                {lang === 'ar' ? 'صور توضيحية' : 'Illustrative photo'}
+              </span>
+            </div>
           </div>
         ))}
       </section>
@@ -351,6 +367,9 @@ export const ContactUsPage: React.FC = () => {
         <div className="space-y-3.5 max-w-4xl mx-auto">
           {CONTACT_FAQS.map((faq) => {
             const isOpen = openFaqId === faq.id;
+            const qa = lang === 'en'
+              ? { question: faq.questionEn ?? faq.question, answer: faq.answerEn ?? faq.answer }
+              : { question: faq.question, answer: faq.answer };
             return (
               <div
                 key={faq.id}
@@ -364,7 +383,7 @@ export const ContactUsPage: React.FC = () => {
                   <div className="flex items-center gap-3.5">
                     <span className="material-symbols-outlined text-secondary">{faq.icon}</span>
                     <span className="font-label-lg text-label-lg text-primary font-bold">
-                      {faq.question}
+                      {qa.question}
                     </span>
                   </div>
                   <span className="material-symbols-outlined text-primary">
@@ -373,7 +392,7 @@ export const ContactUsPage: React.FC = () => {
                 </button>
                 {isOpen && (
                   <div className="px-6 pb-5 pt-2 font-body-sm text-body-sm text-on-surface-variant leading-relaxed border-t border-outline-variant/20 bg-surface-container-lowest">
-                    {faq.answer}
+                    {qa.answer}
                   </div>
                 )}
               </div>

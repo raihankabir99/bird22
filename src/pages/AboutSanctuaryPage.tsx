@@ -29,8 +29,10 @@ export const AboutSanctuaryPage: React.FC = () => {
             {dict.about.badge}
           </span>
           <h1 className="font-display-lg text-display-lg text-surface-bright leading-tight">
-            {lang === 'ar' ? 'عن محمية ومتجر' : 'About Bird Lovers'}{' '}
-            <span className="text-secondary-fixed">{lang === 'ar' ? 'هواة الببغاء' : 'Sanctuary'}</span>{' '}
+            {lang === 'ar' ? 'عن محمية ومتجر' : 'About PetNestle'}{' '}
+            <span className="text-secondary-fixed" dir="auto">
+              {lang === 'ar' ? 'PetNestle' : 'Sanctuary'}
+            </span>{' '}
             {lang === 'ar' ? 'بالهفوف' : 'in Al-Hofuf'}
           </h1>
           <p className="font-body-md text-body-md text-primary-fixed-dim leading-relaxed">

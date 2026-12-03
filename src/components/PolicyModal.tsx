@@ -78,7 +78,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ policy, onClose }) => 
           </button>
         </div>
 
-        <div className="p-6 sm:p-8 space-y-6 overflow-y-auto">
+        <div className="p-6 sm:p-8 space-y-6 overflow-y-auto no-scrollbar">
           <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">{content.intro}</p>
 
           <div className="space-y-4">

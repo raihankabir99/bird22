@@ -4,6 +4,7 @@ import { BRAND_LOGO_URL, BUSINESS_EMAIL } from '../data/storeData';
 import { t } from '../i18n/translations';
 import { PolicyKey, PolicyModal } from './PolicyModal';
 import { SafeImage } from './SafeImage';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const Footer: React.FC = () => {
   const { lang, navigateTo } = useStore();
@@ -60,7 +61,7 @@ export const Footer: React.FC = () => {
       label: lang === 'ar' ? 'استلام من المعرض أو توصيل يُنسَّق معك' : 'Showroom pickup or arranged delivery',
     },
     {
-      icon: 'chat',
+      icon: 'whatsapp',
       label: lang === 'ar' ? 'تواصل مباشر عبر واتساب' : 'Direct contact on WhatsApp',
     },
   ];
@@ -74,12 +75,12 @@ export const Footer: React.FC = () => {
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 <SafeImage
-                  alt="Bird Lovers Luxury Emblem Logo"
-                  className="h-10 w-10 object-contain brightness-0 invert"
+                  alt="PetNestle Luxury Emblem Logo"
+                  className="h-10 w-10 object-contain"
                   src={BRAND_LOGO_URL}
                 />
                 <span className="font-headline-sm text-headline-sm font-bold text-secondary-fixed">
-                  {lang === 'ar' ? 'هواة الببغاء' : 'Bird Lovers'}
+                  PetNestle
                 </span>
               </div>
               <p className="font-body-sm text-body-sm text-primary-fixed-dim leading-relaxed">
@@ -91,7 +92,7 @@ export const Footer: React.FC = () => {
                   {lang === 'ar' ? 'صالة عرض بالهفوف' : 'Al-Hofuf Showroom'}
                 </div>
                 <div className="px-2.5 py-1 rounded bg-tertiary text-secondary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
-                  <span className="material-symbols-outlined text-xs">chat</span>
+                  <WhatsAppIcon className="w-3 h-3" />
                   {lang === 'ar' ? 'تواصل واتساب' : 'WhatsApp Contact'}
                 </div>
               </div>
@@ -111,7 +112,7 @@ export const Footer: React.FC = () => {
                     <button
                       type="button"
                       onClick={link.onClick}
-                      className={`text-start py-1 min-h-9 transition-colors hover:text-surface-bright ${
+                      className={`text-start py-2 min-h-11 transition-colors hover:text-surface-bright ${
                         link.highlight
                           ? 'text-secondary-fixed font-semibold'
                           : 'text-primary-fixed-dim'
@@ -162,8 +163,8 @@ export const Footer: React.FC = () => {
               </h4>
               <p className="font-body-sm text-body-sm text-primary-fixed-dim">
                 {lang === 'ar'
-                  ? 'قنوات دفع إلكترونية معتمدة ومشفرة بأعلى المعايير المصرفية عبر مدى وApple Pay والبطاقات الائتمانية.'
-                  : 'Encrypted, certified payment channels via mada, Apple Pay and major credit cards.'}
+                  ? 'تُنسَّق طريقة السداد مع الفريق عند تأكيد الطلب عبر مدى أو Apple Pay أو البطاقات الائتمانية. لا يتم أي دفع من هذا الموقع.'
+                  : 'Payment is arranged with our team when the order is confirmed via mada, Apple Pay or credit cards. No payment is taken on this website.'}
               </p>
               <div className="grid grid-cols-2 gap-2 pt-2">
                 {paymentMethods.map((method) => (
@@ -184,7 +185,11 @@ export const Footer: React.FC = () => {
             {trustItems.map((item) => (
               <div key={item.label} className="flex items-center gap-2.5">
                 <span className="w-9 h-9 rounded-lg bg-tertiary text-secondary-fixed flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-lg">{item.icon}</span>
+                  {item.icon === 'whatsapp' ? (
+                    <WhatsAppIcon className="w-5 h-5" />
+                  ) : (
+                    <span className="material-symbols-outlined text-lg">{item.icon}</span>
+                  )}
                 </span>
                 <span className="font-label-sm text-label-sm text-primary-fixed-dim leading-snug">
                   {item.label}

@@ -13,8 +13,12 @@ export const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/pxiZzrKytFC3zoDVA';
 export const whatsappLink = (message?: string) =>
   message ? `${WHATSAPP_URL}?text=${encodeURIComponent(message)}` : WHATSAPP_URL;
 
-export const BRAND_LOGO_URL =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuBqYasKG97JXTGnFBoDr54St0dDr4mL1HKRZxWog11AWBCRvFtFh3CTG32HgBV_h9TwbwXMvURBhcG7UMpwzVcix2E9WK_HEwAJ3iTEPjgW6_-23KDaWEiXevjOQHQQkMIMxX85-rW8WizvCk8buPCzKWWddamE_EImIDZcYjzeqS6ksNKYOGOcFxPcaIUYm8Np6ARh6a22hHGssBQR8wBlYvYOBoOIC-Jwznb821uo';
+/**
+ * Brand emblem (bird + cat + heart + paw), generated from the owner-supplied
+ * logo art into a transparent, trimmed square so it stays crisp from 40px
+ * header size up to print-scale hero spots. Single source of truth.
+ */
+export const BRAND_LOGO_URL = '/brand/logo-mark.png';
 
 export const USER_AVATAR_URL =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuDPp5_zJ7Zv1QIWBMhNbJIj1LiDws8FN6gZlhNHCyyjd5XhWnw74z6Wo861oy1as2OilKCfeZStlRfUMjPwjZviDB7FsOpryCQP_D-2gz5bmJy0ANPTYyrVfwvr11psTkO-x5ullQFUa4j35QaDKgcA-ZM7xfHfPhrOuBuSiFXhXXHYsyfR-i5rWdPt0ucLxh3KyjrvutdNu_b5Qc6jusj4f3_MENgex35MuOoNva4q';
@@ -34,6 +38,7 @@ export const STORE_CATEGORIES = [
     title: 'ببغاوات متكلمة ونادرة',
     titleEn: 'Talking & Rare Parrots',
     subtitle: 'كاسكو، مكاو، كاكادو',
+    subtitleEn: 'Greys, Macaws, Cockatoos',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuDWtfrGaD_e013LwOYcni9UOsHIjISlAAscKtK6bWAoeQOyPpzDEJM6rRuCkUutzqWwExoZGB__f5sJDQaRljfBalnxsi3IUM0ywvudxX0jo58mxRGRlk1gVcfQX-mZI6v73wnmPVATLZiHfoow5qgQewKntQm6gBMH3z4lQ2lHI3HvWo9U3c0saXzA9GvdjOZNHCNS791Zw0Z0nW4zaEth_q8S5COvWM5Ehejfucza',
   },
@@ -42,6 +47,7 @@ export const STORE_CATEGORIES = [
     title: 'أعلاف ومكملات ممتازة',
     titleEn: 'Premium Food & Nutrition',
     subtitle: "NutriBird & Harrison's",
+    subtitleEn: "NutriBird & Harrison's",
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuCrpBTbUV1O0pWxpx6DCX2jFzClh43jhHKp7LwTfIEpp9ZsHoi-HPuDew55WkRpenBbW-sNq6WmZ24QQFWlLzhEuf5XO4xV_UzpTXapqXMHirsSHb6vuZUT5MMBvAS-6atHXWStrSMjTzpt3cBbT_FilbMgNhpSvlRNWCS047NZkYj2Vzpdwr01PXnswASRL3tIWYLt9RFlENd2ASQM8y-Uz8WflSxo7KF1LIsPYYkI',
   },
@@ -50,6 +56,7 @@ export const STORE_CATEGORIES = [
     title: 'أقفاص ومطارات خارجية',
     titleEn: 'Italian Luxury Cages',
     subtitle: 'إيطالية مقاومة للصدأ',
+    subtitleEn: 'Italian, rust-resistant',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuCUv3VCY6qDjYiWsAZ9Xpr9mzXPyapEv0jRp-5qOQYcJ-vpfYu3suGU7qYSrEjZe53SAsCd5V_G6C8gERjNaTra933gpJvFBk3oYkdFgUr5XAxWJMMY2HfH3OzL7FWUYFXG4E9j6yvbP30OGk6rbo3bJPFFKm2H3J_g-K6JjGY139M7bBOnrZbg2MGEf6flbLVX6Mcw8hYZY2qhYDM6cnxyplXBLUpJiO-I7QkQ8XU9',
   },
@@ -58,6 +65,7 @@ export const STORE_CATEGORIES = [
     title: 'ألعاب ذكاء وتدريب',
     titleEn: 'Intelligence & Training Toys',
     subtitle: 'خشب طبيعي تفاعلي',
+    subtitleEn: 'Interactive natural wood',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuCHHHmLKrJm4H4r6YiSbqgbn62BvYckcf7yXt50UyurH_Sz1wXNzPsbUUZf8wNgahWjLLGgwCR_PKCaxWR3xgkiO05oQBDbrQywc1DE6pAmAqZnFIXWot3Rp28fftPG6DgP6aS5BIP-u3EPGoW0YXZ8zEI35essKyHuacwVwfMe8LHWglc-g3WYqM13Sl6EM5M-NWxcJbzFK55wpj1_Lmb-1BkZKmgKsuJFhDNwFKNd',
   },
@@ -66,6 +74,7 @@ export const STORE_CATEGORIES = [
     title: 'حضانات ومعدات تفريخ',
     titleEn: 'Incubators & Breeding',
     subtitle: 'حواضن ذكية رقمية',
+    subtitleEn: 'Smart digital brooders',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuA6UptYEHUjsSZutyozVzwB8Vou9eBjqLgwLiHiGdnVg_PPZXMQ8hKq1cGM7icTPE2iEQDqcPiWxWFigdO4bVbNK4u4tmJt25t9jrwgbTlWCFyPiU-oTxy-P3kaWpF2_VkimhXPoBimL-E-Sg-dKa0IZlzvluX5e5bFyqGqNM-QZp1n_0TDCIutCuz0FKZv-DQQy3cBktFgs8OusWxgXa5ViO1Uf74f66atwy8Sh-sC',
   },
@@ -74,6 +83,7 @@ export const STORE_CATEGORIES = [
     title: 'العناية والفيتامينات',
     titleEn: 'Avian Care & Vitamins',
     subtitle: 'صحة الريش والنشاط',
+    subtitleEn: 'Feather health & vitality',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuBkVqyva_hrFsVCZCeqpD1eIBE1eOepQfu0STDHBaW4Lm0nmASmmLIL04qcAI1YBg53NjqHO82p0uOI1KbKWyd64_9EYfWNtqOYXAASXP8pyrqgOV-KapjLh1-7QhUPFfdSbHkBTQRmC7b7YwPthwXTDY1AK56zUM_vkl2gWY_azQA6tI2z9HZ-08dTiv_IIel9FJeMrHPqD_DiWZ19XWVp4GUw3DpGb_OJ_Hrr_Erp',
   },
@@ -134,7 +144,7 @@ export const INITIAL_CATALOG: CatalogItem[] = [
       },
       {
         url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDu1IrE9uF9MisuKyYVBEbrqAuJbVswbCNC12MImLmjNlgefO-J1r2LcwBpwuj2l3G2moXKOnzArSebr36nT7GqWM_uAp04r_GOqBlt0GBnSMLuKE_lv0TeoKKCR-Vc1Y49yV63mrzU2vtqIPv8rY3lJqCkuBwIDh4uRbr3W9cqpzA-pxR2G0HaszbRNDqU9Z-isXVmSROhQNUw9SP1tvv_COhP7ddbsKfNMcJkfvSA',
-        label: 'شهادة الـ DNA',
+        label: 'وثيقة الفحص الجيني',
         alt: 'Official laboratory DNA certificate',
       },
     ],
@@ -750,7 +760,7 @@ export const INITIAL_REVIEWS: ProductReview[] = [
     city: 'الدمام',
     rating: 5,
     comment:
-      'ما شاء الله تبارك الله، استلمت الطير في الدمام عبر توصيل VIP مكيف بسيارة خاصة. الطير نظيف وريشه لامع ويصعد على اليد من أول ساعة. نطق كلمة السلام عليكم بعد يومين فقط. قمة الاحترافية والأمانة من متجر هواة الببغاء بالأحساء.',
+      'ما شاء الله تبارك الله، استلمت الطير في الدمام عبر توصيل VIP مكيف بسيارة خاصة. الطير نظيف وريشه لامع ويصعد على اليد من أول ساعة. نطق كلمة السلام عليكم بعد يومين فقط. قمة الاحترافية والأمانة من متجر PetNestle بالأحساء.',
     dateLabel: 'قبل 5 أيام',
     orderNumber: '#BL-8812',
   },
@@ -766,24 +776,29 @@ export const INITIAL_REVIEWS: ProductReview[] = [
   },
 ];
 
+/**
+ * Illustrative review samples only. These are placeholder examples that show
+ * the review layout and must be replaced with genuine, attributable customer
+ * reviews before launch — they are never presented as verified testimonials.
+ */
 export const HOME_TESTIMONIALS = [
   {
-    author: 'م. فيصل الدوسري',
-    meta: 'الرياض • اشترى كاسكو أفريقي',
+    author: 'عميل من الرياض',
+    meta: 'نموذج توضيحي — ليس تقييماً موثقاً',
     quote:
-      '"ما شاء الله تبارك الرحمن، استلمت ببغاء الكاسكو بالرياض بحالة ممتازة بسيارة توصيل مكيفة. الطير أليف جداً ومتعود على اليد، وشهادة الـ DNA كانت مرفقة مع التقرير الطبي. احترافية عالية جداً."',
+      '"نموذج لعرض شكل التقييم: يكتب العميل هنا تجربته في المعاينة والاستلام والوثائق المتاحة للطير."',
   },
   {
-    author: 'د. خالد بوخمسين',
-    meta: 'الهفوف، الأحساء • مشتريات دورية',
+    author: 'عميل من الأحساء',
+    meta: 'نموذج توضيحي — ليس تقييماً موثقاً',
     quote:
-      '"معرض الهفوف فخر للأحساء والشرقية. نظافة خيالية واهتمام لا يوصف بصحة الطيور. اشتريت قفص إيطالي وأغذية نيوتربيرد، والدكتور أفادني بجدول فيتامينات ممتاز فرَق في لمعة ريش الطير."',
+      '"نموذج لعرض شكل التقييم: مساحة لوصف تجربة الزيارة لصالة العرض والتعامل مع فريق المعرض."',
   },
   {
-    author: 'أحمد الشمري',
-    meta: 'الخبر • اشترى مكاو أزرق وذهبي',
+    author: 'عميل من الخبر',
+    meta: 'نموذج توضيحي — ليس تقييماً موثقاً',
     quote:
-      '"أخذت منهم مكاو بلو آند جولد، الطير قمة في الجمال والهدوء، والدعم عبر الواتساب حتى بعد شهر من الشراء يجاوبون على كل صغيرة وكبيرة. يستاهلون كل ريال."',
+      '"نموذج لعرض شكل التقييم: مساحة لوصف تجربة التوصيل والمتابعة عبر واتساب بعد الاستلام."',
   },
 ];
 
@@ -825,6 +840,9 @@ export const CONTACT_FAQS = [
     question: 'هل يمكنني معاينة الطير عبر مكالمة فيديو حية قبل السداد والشحن؟',
     answer:
       'نعم، بكل تأكيد! نوفر لعملائنا في كافة مدن المملكة ودول الخليج خدمة المعاينة المباشرة بتقنية 4K عبر مكالمة فيديو خاصة مع أخصائي الطيور. يمكنك خلالها رؤية حركة الطير ونشاطه، والتأكد من رقم الحجل الليزري ومطابقته للشهادة، والتفاعل الصوتي معه قبل إتمام أي دفعة مالية.',
+    questionEn: 'Can I view the bird via a live 4K video call before payment and shipping?',
+    answerEn:
+      'Yes, absolutely. We provide clients across all KSA cities and GCC countries with a live 4K video viewing through a private call with our avian specialist. During the call you can see the bird\u2019s movement and activity, verify the laser leg-band number against the certificate, and hear its vocal response before completing any payment.',
   },
   {
     id: 2,
@@ -832,6 +850,9 @@ export const CONTACT_FAQS = [
     question: 'كيف تضمنون سلامة الطير أثناء نقله خارج الأحساء لباقي مدن المملكة؟',
     answer:
       'نمتلك أسطول نقل مخصص ومجهز بنظام تحكم مناخي دقيق يضبط درجات الحرارة والرطوبة بما يتناسب مع طبيعة الطيور الاستوائية. يرافق الشحنة فني رعاية بيطرية لتقديم التغذية والماء خلال فترات التوقف، مع تغطية تأمينية كاملة وضمان سلامة وصول الطير حتى باب منزلك في الرياض، جدة، الدمام، أو أي مدينة أخرى.',
+    questionEn: 'How do you keep the bird safe during transit outside Al-Ahsa to other KSA cities?',
+    answerEn:
+      'We operate a dedicated transport fleet fitted with a precise climate-control system that adjusts temperature and humidity to suit tropical birds. A veterinary care technician accompanies each shipment to provide feed and water during stops, with full insurance coverage and a guarantee that the bird arrives safely to your door in Riyadh, Jeddah, Dammam or any other city.',
   },
   {
     id: 3,
@@ -839,6 +860,9 @@ export const CONTACT_FAQS = [
     question: 'ما هي الأوراق والشهادات المستلمة مع كل ببغاء نادر؟',
     answer:
       'يُسلّم كل طائر مع بيانات رقم الحجل المعدني، ويمكنك طلب الوثائق والتقارير المتاحة لكل طير من الفريق عند المعاينة أو عبر واتساب قبل إتمام الشراء.',
+    questionEn: 'What documents and certificates come with each rare parrot?',
+    answerEn:
+      'Every bird is supplied with the metal leg-band number details, and you can request the documents and reports available for each bird from our team during the viewing or via WhatsApp before completing the purchase.',
   },
   {
     id: 4,
@@ -846,6 +870,9 @@ export const CONTACT_FAQS = [
     question: 'ما هي وسائل الدفع المتاحة لشراء المستلزمات وحجز الطيور؟',
     answer:
       'نوفر الدفع الإلكتروني الآمن عبر مدى وApple Pay وبطاقات VISA وMastercard، إضافة إلى التحويل البنكي والدفع المباشر في فرع الهفوف. أما الطيور النادرة فتُحجز عبر الواتساب مع مستشار النوادر لتأكيد السجل الطبي وموعد الاستلام قبل إتمام السداد.',
+    questionEn: 'Which payment methods are available for supplies and parrot reservations?',
+    answerEn:
+      'We offer secure electronic payment via Mada, Apple Pay and VISA/Mastercard cards, as well as bank transfer and direct payment at the Al-Hofuf branch. Rare parrots are reserved via WhatsApp with our rare-birds advisor to confirm the medical record and handover appointment before payment is finalised.',
   },
   {
     id: 5,
@@ -853,5 +880,8 @@ export const CONTACT_FAQS = [
     question: 'هل يلزم حجز موعد مسبق قبل زيارة معرض الهفوف بالأحساء؟',
     answer:
       'المعرض مفتوح للزوار يومياً خلال ساعات الدوام الرسمية، ولكننا نوصي بحجز موعد مسبق لمعاينة فصائل المكاو النادرة والكاسكو الفاخر في الجناح الملكي لضمان تجهيز الطيور وسجلاتها الطبية فور وصولكم.',
+    questionEn: 'Do I need to book an appointment before visiting the Al-Hofuf showroom in Al-Ahsa?',
+    answerEn:
+      'The showroom is open to visitors daily during official opening hours, but we recommend booking an appointment in advance to view rare Macaw species and luxury Greys in the royal pavilion, so the birds and their medical records are ready for you on arrival.',
   },
 ];

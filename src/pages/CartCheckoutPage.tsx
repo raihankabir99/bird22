@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { SafeImage } from '../components/SafeImage';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { useStore } from '../context/StoreContext';
+import { whatsappLink } from '../data/storeData';
 import { t } from '../i18n/translations';
+import { itemSubtitle } from '../lib/catalog';
 
 interface ConfirmedOrderSnapshot {
   trackingId: string;
@@ -43,12 +46,13 @@ export const CartCheckoutPage: React.FC = () => {
   const [couponInput, setCouponInput] = useState(couponCode);
   const [deliveryNotes, setDeliveryNotes] = useState('');
 
-  // Step 2 Form
-  const [recipientName, setRecipientName] = useState(lang === 'ar' ? 'عبدالله العلي' : 'Abdullah Al-Ali');
-  const [recipientPhone, setRecipientPhone] = useState('0501234567');
-  const [city, setCity] = useState(lang === 'ar' ? 'الأحساء - الهفوف' : 'Al-Ahsa - Al-Hofuf');
-  const [address, setAddress] = useState(lang === 'ar' ? 'حي الخالدية، طريق الملك فيصل' : 'Al Khalidiyah, King Faisal Rd');
-  const [paymentMethod, setPaymentMethod] = useState('مدى mada');
+  // Step 2 Form — starts empty so no old demo address is ever prefilled.
+  const [recipientName, setRecipientName] = useState('');
+  const [recipientPhone, setRecipientPhone] = useState('');
+  const [city, setCity] = useState('Al-Ahsa - Al-Hofuf');
+  const [address, setAddress] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState(lang === 'ar' ? 'مدى' : 'mada');
+  const [formErrors, setFormErrors] = useState<{ name?: string; phone?: string }>({});
   const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrderSnapshot | null>(null);
 
   const resolvedCartItems = cart
@@ -82,8 +86,22 @@ export const CartCheckoutPage: React.FC = () => {
 
   const handleConfirmOrder = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!recipientName.trim() || !recipientPhone.trim()) {
-      showToast(lang === 'ar' ? 'يرجى إكمال اسم المستلم ورقم الجوال' : 'Please complete recipient name and phone', 'error');
+
+    const nextErrors: { name?: string; phone?: string } = {};
+    if (!recipientName.trim()) {
+      nextErrors.name = lang === 'ar' ? 'يرجى إدخال اسم المستلم' : 'Please enter the recipient name';
+    }
+    if (!recipientPhone.trim()) {
+      nextErrors.phone = lang === 'ar' ? 'يرجى إدخال رقم الجوال' : 'Please enter the mobile number';
+    } else if (!/^(?:\+9665|05)\d{8}$/.test(recipientPhone.replace(/[\s-]/g, ''))) {
+      nextErrors.phone =
+        lang === 'ar'
+          ? 'أدخل رقم جوال سعودي صحيح مثل 05xxxxxxxx'
+          : 'Enter a valid Saudi mobile, e.g. 05xxxxxxxx';
+    }
+    setFormErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      showToast(lang === 'ar' ? 'يرجى تصحيح الحقول المطلوبة' : 'Please correct the highlighted fields', 'error');
       return;
     }
 
@@ -227,8 +245,8 @@ export const CartCheckoutPage: React.FC = () => {
                           >
                             {lang === 'ar' ? product.title : product.titleEn}
                           </button>
-                          <p className="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">
-                            {product.subtitle}
+                          <p className="font-body-sm text-body-sm text-on-surface-variant line-clamp-1" dir="auto">
+                            {itemSubtitle(product, lang)}
                           </p>
                           <div className="flex flex-wrap items-center gap-3 pt-1">
                             <button
@@ -465,11 +483,22 @@ export const CartCheckoutPage: React.FC = () => {
                 </label>
                 <input
                   type="text"
-                  required
                   value={recipientName}
-                  onChange={(e) => setRecipientName(e.target.value)}
-                  className="w-full bg-surface-container-low rounded-xl px-4 py-3 font-body-sm text-body-sm outline-none border border-outline-variant/30"
+                  onChange={(e) => {
+                    setRecipientName(e.target.value);
+                    if (formErrors.name) setFormErrors((prev) => ({ ...prev, name: undefined }));
+                  }}
+                  aria-invalid={Boolean(formErrors.name)}
+                  aria-describedby={formErrors.name ? 'recipient-name-error' : undefined}
+                  className={`w-full bg-surface-container-low rounded-xl px-4 py-3 font-body-sm text-body-sm outline-none border ${
+                    formErrors.name ? 'border-error' : 'border-outline-variant/30'
+                  }`}
                 />
+                {formErrors.name && (
+                  <p id="recipient-name-error" className="font-label-sm text-label-sm text-error">
+                    {formErrors.name}
+                  </p>
+                )}
               </div>
               <div className="space-y-1.5">
                 <label className="font-label-md text-label-md font-bold text-primary">
@@ -477,12 +506,24 @@ export const CartCheckoutPage: React.FC = () => {
                 </label>
                 <input
                   type="tel"
-                  required
                   dir="ltr"
                   value={recipientPhone}
-                  onChange={(e) => setRecipientPhone(e.target.value)}
-                  className="w-full bg-surface-container-low rounded-xl px-4 py-3 font-body-sm text-body-sm outline-none border border-outline-variant/30 text-start"
+                  onChange={(e) => {
+                    setRecipientPhone(e.target.value);
+                    if (formErrors.phone) setFormErrors((prev) => ({ ...prev, phone: undefined }));
+                  }}
+                  placeholder="+966 5x xxx xxxx"
+                  aria-invalid={Boolean(formErrors.phone)}
+                  aria-describedby={formErrors.phone ? 'recipient-phone-error' : undefined}
+                  className={`w-full bg-surface-container-low rounded-xl px-4 py-3 font-body-sm text-body-sm outline-none border text-start ${
+                    formErrors.phone ? 'border-error' : 'border-outline-variant/30'
+                  }`}
                 />
+                {formErrors.phone && (
+                  <p id="recipient-phone-error" className="font-label-sm text-label-sm text-error">
+                    {formErrors.phone}
+                  </p>
+                )}
               </div>
               <div className="space-y-1.5">
                 <label className="font-label-md text-label-md font-bold text-primary">{dict.cart.city}</label>
@@ -506,6 +547,7 @@ export const CartCheckoutPage: React.FC = () => {
                   type="text"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
+                  placeholder={lang === 'ar' ? 'الحي، الشارع، رقم المبنى' : 'District, street, building number'}
                   className="w-full bg-surface-container-low rounded-xl px-4 py-3 font-body-sm text-body-sm outline-none border border-outline-variant/30"
                 />
               </div>
@@ -514,7 +556,7 @@ export const CartCheckoutPage: React.FC = () => {
             <div className="space-y-3 pt-2 border-t border-surface-container-high">
               <p className="font-label-lg text-label-lg font-bold text-primary">{dict.cart.paymentGateway}</p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                {['مدى mada', 'Apple Pay', 'VISA / MC'].map(
+                {(lang === 'ar' ? ['مدى', 'Apple Pay', 'VISA / Mastercard'] : ['mada', 'Apple Pay', 'VISA / Mastercard']).map(
                   (pm) => (
                     <button
                       key={pm}
@@ -613,7 +655,7 @@ export const CartCheckoutPage: React.FC = () => {
             <div>
               <span className="text-outline block text-label-sm">{lang === 'ar' ? 'العنوان' : 'Address'}</span>
               <strong className="text-primary">
-                {confirmedOrder.city} — {confirmedOrder.address}
+                {confirmedOrder.city} — {confirmedOrder.address || '—'}
               </strong>
             </div>
             <div>
@@ -632,6 +674,20 @@ export const CartCheckoutPage: React.FC = () => {
               {confirmedOrder.total.toLocaleString('en-US')} {lang === 'ar' ? 'ر.س' : 'SAR'}
             </span>
           </div>
+
+          <a
+            href={whatsappLink(
+              lang === 'ar'
+                ? `طلب مسودة ${confirmedOrder.trackingId}\nالاسم: ${confirmedOrder.customerName}\nالجوال: ${confirmedOrder.phone}\nالمدينة: ${confirmedOrder.city}\nالعنوان: ${confirmedOrder.address || '—'}\nالاستلام/الشحن: ${confirmedOrder.shippingLabel}\nطريقة السداد المقترحة: ${confirmedOrder.paymentMethod}\nالإجمالي: ${confirmedOrder.total.toLocaleString('en-US')} ر.س`
+                : `Draft order ${confirmedOrder.trackingId}\nName: ${confirmedOrder.customerName}\nMobile: ${confirmedOrder.phone}\nCity: ${confirmedOrder.city}\nAddress: ${confirmedOrder.address || '—'}\nFulfillment: ${confirmedOrder.shippingLabel}\nSuggested payment: ${confirmedOrder.paymentMethod}\nTotal: ${confirmedOrder.total.toLocaleString('en-US')} SAR`
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full inline-flex items-center justify-center gap-2 bg-secondary-container hover:bg-secondary text-on-secondary-fixed hover:text-on-secondary font-label-lg text-label-lg font-bold px-6 py-3.5 rounded-xl shadow-md transition-colors"
+          >
+            <WhatsAppIcon className="w-5 h-5" />
+            <span>{lang === 'ar' ? 'إرسال تفاصيل الطلب عبر واتساب' : 'Send order details on WhatsApp'}</span>
+          </a>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
             <button

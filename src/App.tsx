@@ -7,8 +7,11 @@ import React, { Suspense, lazy } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ToastContainer } from './components/ToastContainer';
+import { WhatsAppIcon } from './components/WhatsAppIcon';
 import { StoreProvider, useStore } from './context/StoreContext';
+import { WHATSAPP_URL } from './data/storeData';
 import { HomePage } from './pages/HomePage';
+import { emit } from './hooks/useAnalytics';
 
 const AboutSanctuaryPage = lazy(() =>
   import('./pages/AboutSanctuaryPage').then((m) => ({ default: m.AboutSanctuaryPage }))
@@ -46,7 +49,7 @@ const RouteFallback: React.FC = () => (
 );
 
 const AppRouter: React.FC = () => {
-  const { currentRoute } = useStore();
+  const { currentRoute, lang } = useStore();
 
   if (currentRoute === 'admin') {
     return (
@@ -93,6 +96,22 @@ const AppRouter: React.FC = () => {
         <Suspense fallback={<RouteFallback />}>{renderPage()}</Suspense>
       </main>
       <Footer />
+
+      {/* Persistent mobile WhatsApp shortcut */}
+      {currentRoute !== 'product-details' && (
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+          title={lang === 'ar' ? 'تواصل معنا على واتساب' : 'Chat with us on WhatsApp'}
+          className="wa-fab-pulse fixed end-2.5 bottom-[calc(0.625rem+env(safe-area-inset-bottom))] z-40 lg:hidden w-14 h-14 rounded-full bg-secondary-container text-on-secondary-fixed shadow-lg flex items-center justify-center hover:bg-secondary transition-colors"
+          onClick={() => emit('whatsapp_inquiry_open', 'whatsapp fab opened', undefined)}
+        >
+          <WhatsAppIcon className="w-7 h-7" />
+        </a>
+      )}
+
       <ToastContainer />
     </div>
   );

@@ -1,10 +1,21 @@
 import React, { useState } from 'react';
 import { SafeImage } from '../components/SafeImage';
 import { StockBadge } from '../components/StockBadge';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { useStore } from '../context/StoreContext';
 import { whatsappLink } from '../data/storeData';
 import { t } from '../i18n/translations';
-import { formatGender, getStockInfo } from '../lib/catalog';
+import {
+  formatGender,
+  galleryLabel,
+  getStockInfo,
+  itemAge,
+  itemBadgeText,
+  itemDescription,
+  itemDiet,
+  itemLocation,
+  itemWeight,
+} from '../lib/catalog';
 
 const CROSS_SELL_IDS = ['italian-cage-vip', 'java-playstand-lg', 'calcium-d3-500'];
 
@@ -68,7 +79,7 @@ export const ProductDetailsPage: React.FC = () => {
   };
 
   const handleShare = () => {
-    const shareText = `${lang === 'ar' ? item.title : item.titleEn} (${item.ringNumber || item.code}) - ${item.price.toLocaleString('en-US')} ${lang === 'ar' ? 'ر.س' : 'SAR'} | Bird Lovers Al-Ahsa`;
+    const shareText = `${lang === 'ar' ? item.title : item.titleEn} (${item.ringNumber || item.code}) - ${item.price.toLocaleString('en-US')} ${lang === 'ar' ? 'ر.س' : 'SAR'} | PetNestle Al-Ahsa`;
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(shareText).catch(() => {});
     }
@@ -111,7 +122,7 @@ export const ProductDetailsPage: React.FC = () => {
   const activePhoto = gallery[Math.min(activeImageIdx, gallery.length - 1)];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 md:px-margin py-8 space-y-12">
+    <div className="max-w-7xl mx-auto px-4 md:px-margin py-8 pb-32 lg:pb-8 space-y-12">
       {/* Breadcrumbs */}
       <nav className="flex flex-wrap items-center gap-2 font-label-md text-label-md text-on-surface-variant">
         <button type="button" onClick={() => navigateTo('home')} className="hover:text-primary">
@@ -144,13 +155,13 @@ export const ProductDetailsPage: React.FC = () => {
               className="w-full h-[380px] sm:h-[490px] object-cover"
               loading="eager"
             />
-            {item.badgeText && (
+            {itemBadgeText(item, lang) && (
               <span className="absolute top-4 right-4 px-3.5 py-1.5 rounded-xl bg-primary/90 text-secondary-fixed font-label-md text-label-md font-bold backdrop-blur-sm shadow-md">
-                {item.badgeText}
+                {itemBadgeText(item, lang)}
               </span>
             )}
             <span className="absolute bottom-4 right-4 px-3 py-1 rounded-lg bg-inverse-surface/85 text-inverse-on-surface font-label-sm text-label-sm">
-              {activePhoto.label}
+              {galleryLabel(item, activeImageIdx, activePhoto.label, lang)}
             </span>
           </div>
 
@@ -206,7 +217,7 @@ export const ProductDetailsPage: React.FC = () => {
                 >
                   <SafeImage src={img.url} alt={img.alt} className="w-full h-20 object-cover" />
                   <span className="block py-1 text-center font-label-sm text-label-sm text-on-surface-variant truncate px-1">
-                    {img.label}
+                    {galleryLabel(item, idx, img.label, lang)}
                   </span>
                 </button>
               ))}
@@ -241,7 +252,7 @@ export const ProductDetailsPage: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <StockBadge item={item} lang={lang} size="md" />
             <span className="font-label-sm text-label-sm text-outline tabular-nums">
-              {lang === 'ar' ? 'كود:' : 'Code:'} {item.ringNumber || item.code}
+              {item.segment === 'parrot' ? dict.card.code : dict.card.productCode}: {item.ringNumber || item.code}
             </span>
           </div>
 
@@ -254,8 +265,8 @@ export const ProductDetailsPage: React.FC = () => {
                 {item.scientificName}
               </p>
             )}
-            <p className="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
-              {item.description}
+            <p className="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed" dir="auto">
+              {itemDescription(item, lang)}
             </p>
           </div>
 
@@ -284,7 +295,7 @@ export const ProductDetailsPage: React.FC = () => {
             {item.age && (
               <div className="p-3.5 rounded-xl bg-surface-container-low">
                 <span className="text-outline block text-label-sm">{lang === 'ar' ? 'العمر' : 'Age'}</span>
-                <strong className="text-primary">{item.age}</strong>
+                <strong className="text-primary" dir="auto">{itemAge(item, lang)}</strong>
               </div>
             )}
             {item.gender && (
@@ -296,12 +307,12 @@ export const ProductDetailsPage: React.FC = () => {
             {item.weight && (
               <div className="p-3.5 rounded-xl bg-surface-container-low">
                 <span className="text-outline block text-label-sm">{lang === 'ar' ? 'الوزن والحجم' : 'Weight'}</span>
-                <strong className="text-primary">{item.weight}</strong>
+                <strong className="text-primary" dir="auto">{itemWeight(item, lang)}</strong>
               </div>
             )}
             <div className="p-3.5 rounded-xl bg-surface-container-low">
               <span className="text-outline block text-label-sm">{lang === 'ar' ? 'الموقع الحالي' : 'Location'}</span>
-              <strong className="text-primary">{item.locationText}</strong>
+              <strong className="text-primary" dir="auto">{itemLocation(item, lang)}</strong>
             </div>
           </div>
 
@@ -414,7 +425,7 @@ export const ProductDetailsPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="py-2.5 px-3 rounded-xl bg-tertiary text-on-tertiary hover:bg-primary font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 transition-colors"
               >
-                <span className="material-symbols-outlined text-lg">chat</span>
+                <WhatsAppIcon className="w-5 h-5" />
                 <span>{dict.actions.whatsapp}</span>
               </a>
             </div>
@@ -469,16 +480,16 @@ export const ProductDetailsPage: React.FC = () => {
                 <h3 className="font-headline-sm text-lg text-primary font-bold">
                   {lang === 'ar' ? 'السجل الصحي والغذائي المعتمد' : 'Certified Health & Nutritional Record'}
                 </h3>
-                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                  {item.description}
+                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed" dir="auto">
+                  {itemDescription(item, lang)}
                 </p>
                 {item.diet && (
                   <div className="p-4 rounded-xl bg-surface-container-low">
                     <span className="font-label-sm text-label-sm text-secondary font-bold">
                       {dict.product.dietLabel}
                     </span>
-                    <p className="font-body-sm text-body-sm text-primary font-semibold mt-1">
-                      {item.diet}
+                    <p className="font-body-sm text-body-sm text-primary font-semibold mt-1" dir="auto">
+                      {itemDiet(item, lang)}
                     </p>
                   </div>
                 )}
@@ -501,6 +512,11 @@ export const ProductDetailsPage: React.FC = () => {
                     <span className="text-tertiary font-bold">{dict.product.negative}</span>
                   </li>
                 </ul>
+                <p className="font-label-sm text-label-sm text-on-surface-variant leading-relaxed pt-3 border-t border-outline-variant/20">
+                  {lang === 'ar'
+                    ? 'بيانات توضيحية لعرض شكل التقرير؛ تُستبدل بتقارير الفحص الفعلية المتاحة لكل طير عند الطلب.'
+                    : 'Illustrative data showing the report layout; replaced by each bird\u2019s actual available screening reports on request.'}
+                </p>
               </div>
             </div>
           )}
@@ -674,6 +690,38 @@ export const ProductDetailsPage: React.FC = () => {
           </div>
         </section>
       )}
+
+      {/* Mobile sticky purchase bar */}
+      <div className="lg:hidden fixed inset-x-0 bottom-0 z-30 bg-surface-container-lowest/95 backdrop-blur-md border-t border-outline-variant/30 shadow-[0_-4px_20px_rgba(0,53,39,0.08)]">
+        <div className="max-w-7xl mx-auto px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] flex items-center gap-3">
+          <div className="min-w-0">
+            <p className="font-headline-sm text-lg text-primary font-bold tabular-nums">
+              {item.price.toLocaleString('en-US')} {lang === 'ar' ? 'ر.س' : 'SAR'}
+            </p>
+            <p className="font-label-sm text-label-sm text-on-surface-variant truncate max-w-[42vw]">
+              {lang === 'ar' ? item.title : item.titleEn}
+            </p>
+          </div>
+          <button
+            type="button"
+            disabled={!stock.canPurchase}
+            onClick={() => {
+              addToCart(item.id, 1);
+              navigateTo('cart');
+            }}
+            className="ms-auto shrink-0 inline-flex items-center justify-center gap-1.5 bg-primary hover:bg-tertiary text-on-primary font-label-md text-label-md font-bold px-5 py-3 rounded-xl transition-colors disabled:bg-surface-container-high disabled:text-on-surface-variant disabled:cursor-not-allowed"
+          >
+            <span className="material-symbols-outlined text-base">shopping_bag</span>
+            <span>
+              {!stock.canPurchase
+                ? dict.stock.reservedShort
+                : item.segment === 'parrot'
+                  ? (lang === 'ar' ? 'احجز الآن' : 'Reserve now')
+                  : dict.actions.addToCart}
+            </span>
+          </button>
+        </div>
+      </div>
     </div>
   );
 };

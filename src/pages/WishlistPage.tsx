@@ -4,7 +4,7 @@ import { StockBadge } from '../components/StockBadge';
 import { useStore } from '../context/StoreContext';
 import { TEAM_AND_FACILITIES } from '../data/storeData';
 import { t } from '../i18n/translations';
-import { getStockInfo } from '../lib/catalog';
+import { getStockInfo, itemSubtitle } from '../lib/catalog';
 
 export const WishlistPage: React.FC = () => {
   const {
@@ -44,7 +44,7 @@ export const WishlistPage: React.FC = () => {
     const summary = wishlistItems
       .map((i) => `- ${lang === 'ar' ? i.title : i.titleEn} (${i.price.toLocaleString('en-US')} ${lang === 'ar' ? 'ر.س' : 'SAR'})`)
       .join('\n');
-    const fullText = `${lang === 'ar' ? 'قائمة المفضلة الخاصة بي في متجر هواة الببغاء بالأحساء:' : 'My wishlist at Bird Lovers Al-Ahsa:'}\n${summary}`;
+    const fullText = `${lang === 'ar' ? 'قائمة المفضلة الخاصة بي في متجر PetNestle بالأحساء:' : 'My wishlist at PetNestle Al-Ahsa:'}\n${summary}`;
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(fullText).catch(() => {});
     }
@@ -224,8 +224,8 @@ export const WishlistPage: React.FC = () => {
                   >
                     {lang === 'ar' ? item.title : item.titleEn}
                   </button>
-                  <p className="font-body-sm text-body-sm text-on-surface-variant mt-1 line-clamp-2">
-                    {item.subtitle}
+                  <p className="font-body-sm text-body-sm text-on-surface-variant mt-1 line-clamp-2" dir="auto">
+                    {itemSubtitle(item, lang)}
                   </p>
                 </div>
 

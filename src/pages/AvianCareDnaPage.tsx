@@ -18,7 +18,7 @@ export const AvianCareDnaPage: React.FC = () => {
   // Vet booking form
   const bookingSectionRef = useRef<HTMLFormElement>(null);
   const [selectedService, setSelectedService] = useState(
-    lang === 'ar' ? 'باقة الفحص الشامل والـ DNA (250 ر.س)' : 'Comprehensive Screening & DNA Package (250 SAR)'
+    lang === 'ar' ? 'باقة الفحص الشامل والتحليل الجيني (250 ر.س)' : 'Comprehensive Screening & Genetic Package (250 SAR)'
   );
   const [ownerName, setOwnerName] = useState('');
   const [ownerPhone, setOwnerPhone] = useState('');
@@ -315,7 +315,7 @@ export const AvianCareDnaPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             {
-              title: lang === 'ar' ? 'باقة الفحص الشامل والـ DNA (250 ر.س)' : 'Comprehensive Screening & DNA (250 SAR)',
+              title: lang === 'ar' ? 'باقة الفحص الشامل والتحليل الجيني (250 ر.س)' : 'Comprehensive Screening & Genetics (250 SAR)',
               price: '250 SAR',
               badge: lang === 'ar' ? 'الأكثر طلباً' : 'Most Popular',
               features: [
@@ -431,8 +431,8 @@ export const AvianCareDnaPage: React.FC = () => {
               onChange={(e) => setSelectedService(e.target.value)}
               className="w-full bg-surface-container-low rounded-xl px-4 py-3 font-body-sm text-body-sm outline-none border border-outline-variant/30"
             >
-              <option value="Comprehensive Screening & DNA Package (250 SAR)">
-                {lang === 'ar' ? 'باقة الفحص الشامل والـ DNA (250 ر.س)' : 'Comprehensive Screening & DNA Package (250 SAR)'}
+              <option value="Comprehensive Screening & Genetic Package (250 SAR)">
+                {lang === 'ar' ? 'باقة الفحص الشامل والتحليل الجيني (250 ر.س)' : 'Comprehensive Screening & Genetic Package (250 SAR)'}
               </option>
               <option value="Complete PCR Viral Package (450 SAR)">
                 {lang === 'ar' ? 'الباقة الفيروسية المتكاملة PCR (450 ر.س)' : 'Complete PCR Viral Package (450 SAR)'}

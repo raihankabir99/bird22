@@ -4,6 +4,7 @@ import { BRAND_LOGO_URL, WHATSAPP_URL } from '../data/storeData';
 import { t } from '../i18n/translations';
 import { PageRoute } from '../types';
 import { SafeImage } from './SafeImage';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const Header: React.FC = () => {
   const {
@@ -108,7 +109,7 @@ export const Header: React.FC = () => {
               rel="noopener noreferrer"
               dir="ltr"
             >
-              <span className="material-symbols-outlined text-sm">chat</span>
+              <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
               <span>{dict.topBar.phone}</span>
             </a>
             <span className="opacity-40">|</span>
@@ -128,7 +129,7 @@ export const Header: React.FC = () => {
       </div>
 
       {/* Tier 2: brand, search, actions */}
-      <div className="bg-surface-container-lowest px-4 md:px-margin py-2.5">
+      <div className="bg-surface-container-lowest px-4 md:px-margin py-2">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 md:gap-5">
           <button
             type="button"
@@ -137,7 +138,7 @@ export const Header: React.FC = () => {
           >
             <SafeImage
               src={BRAND_LOGO_URL}
-              alt="Bird Lovers Luxury Emblem Logo"
+              alt="PetNestle Luxury Emblem Logo"
               className="h-10 w-10 md:h-11 md:w-11 rounded-xl object-contain"
               fallbackIcon="flutter_dash"
               loading="eager"
@@ -145,9 +146,9 @@ export const Header: React.FC = () => {
             />
             <div className="flex flex-col min-w-0">
               <span className="font-headline-sm text-base md:text-lg text-primary tracking-tight group-hover:text-tertiary transition-colors whitespace-nowrap">
-                {lang === 'ar' ? 'هواة الببغاء' : 'Bird Lovers'}
+                PetNestle
               </span>
-              <span className="font-label-sm text-label-sm text-on-surface-variant hidden sm:block">
+              <span className="font-label-sm text-label-sm text-on-surface-variant hidden lg:block">
                 {dict.tagline}
               </span>
             </div>
@@ -194,7 +195,7 @@ export const Header: React.FC = () => {
             <button
               aria-label={dict.actions.wishlist}
               onClick={() => navigateTo('wishlist')}
-              className={`relative p-2 rounded-full transition-colors ${
+              className={`relative p-2.5 rounded-full transition-colors ${
                 currentRoute === 'wishlist'
                   ? 'bg-secondary-fixed text-on-secondary-fixed'
                   : 'text-on-surface-variant hover:bg-surface-container hover:text-primary'
@@ -227,9 +228,11 @@ export const Header: React.FC = () => {
             >
               <div className={`relative ${currentRoute === 'cart' ? 'text-secondary-fixed' : 'text-primary'}`}>
                 <span className="material-symbols-outlined text-2xl">shopping_bag</span>
-                <span className="absolute -top-1.5 -end-1.5 bg-secondary text-on-secondary font-label-sm text-label-sm min-w-4 h-4 px-1 rounded-full flex items-center justify-center font-bold tabular-nums">
-                  {cartCount}
-                </span>
+                {cartCount > 0 && (
+                  <span className="absolute -top-1.5 -end-1.5 bg-secondary text-on-secondary font-label-sm text-label-sm min-w-4 h-4 px-1 rounded-full flex items-center justify-center font-bold tabular-nums">
+                    {cartCount}
+                  </span>
+                )}
               </div>
               <div className="hidden sm:flex flex-col">
                 <span
@@ -240,11 +243,13 @@ export const Header: React.FC = () => {
                   {dict.actions.cart}
                 </span>
                 <span
-                  className={`font-label-md text-label-md font-bold tabular-nums ${
+                  className={`font-label-md text-label-md font-bold ${
                     currentRoute === 'cart' ? 'text-surface-bright' : 'text-primary'
-                  }`}
+                  } ${cartCount > 0 ? 'tabular-nums' : ''}`}
                 >
-                  {cartSubtotal.toLocaleString('en-US')} {lang === 'ar' ? 'ر.س' : 'SAR'}
+                  {cartCount > 0
+                    ? `${cartSubtotal.toLocaleString('en-US')} ${lang === 'ar' ? 'ر.س' : 'SAR'}`
+                    : dict.actions.emptyCart}
                 </span>
               </div>
             </button>
@@ -264,7 +269,7 @@ export const Header: React.FC = () => {
               onClick={() => setMobileMenuOpen((value) => !value)}
               aria-label={mobileMenuOpen ? dict.actions.close : 'Menu'}
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden p-2 rounded-lg bg-surface-container text-primary"
+              className="lg:hidden p-2.5 rounded-lg bg-surface-container text-primary"
             >
               <span className="material-symbols-outlined">{mobileMenuOpen ? 'close' : 'menu'}</span>
             </button>
@@ -311,7 +316,7 @@ export const Header: React.FC = () => {
 
       {/* Mobile menu: search, navigation, language, admin */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-surface-container-lowest border-b border-surface-container-high p-4 space-y-4 shadow-lg max-h-[calc(100vh-6rem)] overflow-y-auto">
+                  <div className="lg:hidden bg-surface-container-lowest border-b border-surface-container-high p-4 space-y-4 shadow-lg max-h-[calc(100vh-6rem)] overflow-y-auto no-scrollbar">
           <form onSubmit={handleSearchSubmit} className="relative flex items-center">
             <input
               value={localSearch}
