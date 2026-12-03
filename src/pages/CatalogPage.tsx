@@ -39,7 +39,16 @@ export const CatalogPage: React.FC = () => {
   } = useCatalogFilters();
 
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [sortOpen, setSortOpen] = useState(false);
   const resultsTopRef = useRef<HTMLDivElement>(null);
+  const sortMenuRef = useRef<HTMLDivElement>(null);
+
+  const sortOptions: Array<{ value: typeof sortBy; label: string }> = [
+    { value: 'featured', label: dict.catalog.sortFeatured },
+    { value: 'price-desc', label: dict.catalog.sortPriceDesc },
+    { value: 'price-asc', label: dict.catalog.sortPriceAsc },
+    { value: 'newest', label: dict.catalog.sortNewest },
+  ];
 
   const CATEGORY_PILLS: Array<{ id: CategoryPillId; label: string }> = [
     { id: 'all', label: lang === 'ar' ? 'الكل' : 'All' },
@@ -74,6 +83,24 @@ export const CatalogPage: React.FC = () => {
       document.body.style.overflow = previousOverflow;
     };
   }, [filtersOpen]);
+
+  useEffect(() => {
+    if (!sortOpen) return;
+    const handlePointer = (event: MouseEvent) => {
+      if (sortMenuRef.current && !sortMenuRef.current.contains(event.target as Node)) {
+        setSortOpen(false);
+      }
+    };
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSortOpen(false);
+    };
+    document.addEventListener('mousedown', handlePointer);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handlePointer);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [sortOpen]);
 
   const pageHeading = (() => {
     switch (filters.category) {
@@ -158,22 +185,22 @@ export const CatalogPage: React.FC = () => {
             className="inline-flex items-center justify-center gap-2 bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 text-surface-bright px-4 py-3 rounded-xl font-label-md text-label-md font-semibold border border-primary-fixed/25 transition-colors shrink-0"
           >
             <span className="material-symbols-outlined text-secondary-fixed">verified</span>
-            <span>{lang === 'ar' ? 'فحص شهادات DNA' : 'Verify DNA Certificates'}</span>
+            <span>{lang === 'ar' ? 'التحقق من وثائق الطير' : 'Verify Bird Documents'}</span>
           </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 border-t border-tertiary-container font-label-sm text-label-sm text-primary-fixed-dim">
           <span className="inline-flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-base text-secondary-fixed">nature_people</span>
-            {lang === 'ar' ? 'مرخص من المركز الوطني لتنمية الحياة الفطرية' : 'National Center for Wildlife licensed'}
+            <span className="material-symbols-outlined text-base text-secondary-fixed">store</span>
+            {lang === 'ar' ? 'صالة عرض بالهفوف' : 'Al-Hofuf showroom'}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-base text-secondary-fixed">health_and_safety</span>
-            {lang === 'ar' ? 'حجر 14 يوماً + فحص PCR' : '14-day quarantine + PCR'}
+            <span className="material-symbols-outlined text-base text-secondary-fixed">local_shipping</span>
+            {lang === 'ar' ? 'استلام مباشر أو توصيل' : 'Pickup or delivery'}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-base text-secondary-fixed">check_circle</span>
-            {lang === 'ar' ? 'معروف الذهبي' : 'Maroof Gold'}
+            <span className="material-symbols-outlined text-base text-secondary-fixed">folder_special</span>
+            {lang === 'ar' ? 'اسأل عن وثائق كل طير' : 'Ask for each bird\u2019s documents'}
           </span>
         </div>
       </div>
@@ -236,20 +263,52 @@ export const CatalogPage: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <label htmlFor="catalog-sort" className="sr-only">
-                {dict.catalog.sortLabel}
-              </label>
-              <select
-                id="catalog-sort"
-                value={sortBy}
-                onChange={(event) => setSortBy(event.target.value as typeof sortBy)}
-                className="flex-1 sm:flex-none bg-surface-container-low rounded-xl px-3 py-2 font-label-md text-label-md text-primary font-semibold outline-none border border-outline-variant/30"
-              >
-                <option value="featured">{dict.catalog.sortFeatured}</option>
-                <option value="price-desc">{dict.catalog.sortPriceDesc}</option>
-                <option value="price-asc">{dict.catalog.sortPriceAsc}</option>
-                <option value="newest">{dict.catalog.sortNewest}</option>
-              </select>
+              <div ref={sortMenuRef} className="relative flex-1 sm:flex-none">
+                <button
+                  type="button"
+                  onClick={() => setSortOpen((value) => !value)}
+                  aria-haspopup="listbox"
+                  aria-expanded={sortOpen}
+                  aria-label={dict.catalog.sortLabel}
+                  className="w-full sm:min-w-[220px] inline-flex items-center justify-between gap-2 bg-surface-container-low rounded-xl px-3 py-2.5 font-label-md text-label-md text-primary font-semibold border border-outline-variant/30 hover:border-primary/40 transition-colors"
+                >
+                  <span className="truncate">
+                    {sortOptions.find((option) => option.value === sortBy)?.label}
+                  </span>
+                  <span className="material-symbols-outlined text-base shrink-0">
+                    {sortOpen ? 'expand_less' : 'expand_more'}
+                  </span>
+                </button>
+                {sortOpen && (
+                  <ul
+                    role="listbox"
+                    aria-label={dict.catalog.sortLabel}
+                    className="absolute z-30 mt-1 start-0 w-full sm:w-64 bg-surface-container-lowest border border-outline-variant/30 rounded-xl shadow-xl py-1"
+                  >
+                    {sortOptions.map((option) => {
+                      const active = option.value === sortBy;
+                      return (
+                        <li key={option.value} role="option" aria-selected={active}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSortBy(option.value);
+                              setSortOpen(false);
+                            }}
+                            className={`w-full text-start px-3.5 py-2.5 font-label-md text-label-md transition-colors ${
+                              active
+                                ? 'bg-primary/10 text-primary font-bold'
+                                : 'text-on-surface-variant hover:bg-surface-container'
+                            }`}
+                          >
+                            {option.label}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
 
               <div className="flex items-center bg-surface-container rounded-xl p-1 ms-auto">
                 <button
@@ -423,7 +482,7 @@ export const CatalogPage: React.FC = () => {
                 <span className="material-symbols-outlined">close</span>
               </button>
             </div>
-            <div className="px-5 py-5 overflow-y-auto flex-1">
+            <div className="px-5 py-5 overflow-y-auto flex-1 no-scrollbar">
               <CatalogFiltersPanel {...filterPanelProps} />
             </div>
             <div className="p-4 border-t border-surface-container-high grid grid-cols-2 gap-2">

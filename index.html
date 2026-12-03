@@ -3,23 +3,52 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Set language/direction before first paint: saved choice first, then browser language.
+      (function () {
+        try {
+          var saved = localStorage.getItem('bird_lovers_lang_v1');
+          var lang = saved === 'ar' || saved === 'en' ? saved : null;
+          if (!lang) {
+            var preferred = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+            lang = String(preferred).toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+          }
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        } catch (e) {
+          // Keep the Arabic defaults baked into the html tag.
+        }
+      })();
+    </script>
     <meta name="theme-color" content="#003527" />
     <meta name="color-scheme" content="light" />
-    <title>هواة الببغاء | Bird Lovers — واحة الطيور الفاخرة بالأحساء</title>
+    <!-- Brand icon set generated from the owner-supplied PetNestle emblem -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <title>PetNestle — واحة الطيور الفاخرة بالأحساء</title>
     <meta
       name="description"
-      content="الوجهة الملكية الأولى لهواة ونوادر الطيور بالمملكة في الهفوف، الأحساء. ببغاوات متكلمة مع شهادات فحص DNA، أقفاص إيطالية، وأغذية نيوتربيرد السوبر بريميوم."
+      content="الوجهة الملكية الأولى لهواة ونوادر الطيور بالمملكة في الهفوف، الأحساء. ببغاوات متكلمة يمكن معاينتها والاستفسار عن وثائقها، أقفاص إيطالية، وأغذية نيوتربيرد السوبر بريميوم."
     />
-    <meta property="og:title" content="هواة الببغاء | Bird Lovers — واحة الطيور الفاخرة بالأحساء" />
+    <meta property="og:title" content="PetNestle — واحة الطيور الفاخرة بالأحساء" />
     <meta
       property="og:description"
-      content="متجر ومحمية هواة الببغاء في الأحساء — سلالات أصيلة مفحوصة مخبرياً مع توصيل بيطري مكيف لجميع مدن المملكة."
+      content="متجر ومحمية PetNestle في الأحساء — طيور معروضة في صالة الهفوف مع توصيل يُنسّق حسب الطلب والمدينة."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://lh3.googleusercontent.com" />
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      href="https://lh3.googleusercontent.com/aida-public/AB6AXuCKZnQzRd8E1PPhTV_ZfrppVST_cwicACSvn0cRApiyyB7w_Kvqoq40GI0wUrENR5p2rAsUqU0dGqNWjomQ0u2Spl5AQyOw1KsVGs7z9lz5t4mkrI806adKuAQCfZGPSBIqEagMSWenziKrevQ1evFN8xPgqvR0lOxK-0pPC2iNxSC5GVdBQLrPEhkFJNbh1WihHNytNDO3RlQKOOq0teokE81pL53v6DxjmUtYWHDS"
+    />
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
@@ -28,6 +57,26 @@
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..500,0..1,0&icon_names=360,ac_unit,add,add_shopping_cart,admin_panel_settings,arrow_forward,biotech,bolt,calendar_month,call,chat,check_circle,chevron_left,chevron_right,close,content_copy,credit_score,dashboard,delete,download,error,expand_less,expand_more,favorite,favorite_border,female,flutter_dash,folder_special,grid_view,health_and_safety,info,inventory_2,local_offer,local_shipping,location_on,mail,male,medical_services,menu,nature_people,notifications,notifications_active,payments,pets,print,progress_activity,qr_code_2,qr_code_scanner,record_voice_over,schedule,search,search_off,settings,share,shopping_bag,shopping_cart_checkout,star,store,storefront,support_agent,tune,verified,verified_user,videocam,view_list,volume_up,workspace_premium&display=block"
       rel="stylesheet"
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "PetStore",
+        "name": "PetNestle",
+        "description": "متجر وصالة عرض للببغاوات والمستلزمات في الهفوف، الأحساء.",
+        "telephone": "+966592049741",
+        "email": "care@pawnest.sa",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "طريق أبو بكر الصديق، المزروعية",
+          "addressLocality": "الهفوف",
+          "addressRegion": "الأحساء",
+          "addressCountry": "SA"
+        },
+        "hasMap": "https://maps.app.goo.gl/pxiZzrKytFC3zoDVA",
+        "currenciesAccepted": "SAR",
+        "paymentAccepted": "mada, Apple Pay, Visa, Mastercard"
+      }
+    </script>
   </head>
   <body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
     <div id="root"></div>

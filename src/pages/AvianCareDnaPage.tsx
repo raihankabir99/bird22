@@ -18,7 +18,7 @@ export const AvianCareDnaPage: React.FC = () => {
   // Vet booking form
   const bookingSectionRef = useRef<HTMLFormElement>(null);
   const [selectedService, setSelectedService] = useState(
-    lang === 'ar' ? 'باقة الفحص الشامل والـ DNA (250 ر.س)' : 'Comprehensive Screening & DNA Package (250 SAR)'
+    lang === 'ar' ? 'باقة الفحص الشامل والتحليل الجيني (250 ر.س)' : 'Comprehensive Screening & Genetic Package (250 SAR)'
   );
   const [ownerName, setOwnerName] = useState('');
   const [ownerPhone, setOwnerPhone] = useState('');
@@ -115,6 +115,12 @@ export const AvianCareDnaPage: React.FC = () => {
               </div>
             ))}
           </div>
+
+          <p className="font-label-sm text-label-sm text-secondary-fixed/90 bg-tertiary/60 border border-primary-fixed/15 rounded-xl px-3 py-2 leading-relaxed">
+            {lang === 'ar'
+              ? 'أداة عرض توضيحية: بيانات الشهادات والأرقام المعروضة للتجربة فقط وليست وثائق فعلية.'
+              : 'Demo tool: the certificate data and figures shown are sample content, not real records.'}
+          </p>
         </div>
         <div className="lg:col-span-5 h-72 lg:h-full min-h-[320px]">
           <SafeImage
@@ -309,11 +315,11 @@ export const AvianCareDnaPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             {
-              title: lang === 'ar' ? 'باقة الفحص الشامل والـ DNA (250 ر.س)' : 'Comprehensive Screening & DNA (250 SAR)',
+              title: lang === 'ar' ? 'باقة الفحص الشامل والتحليل الجيني (250 ر.س)' : 'Comprehensive Screening & Genetics (250 SAR)',
               price: '250 SAR',
               badge: lang === 'ar' ? 'الأكثر طلباً' : 'Most Popular',
               features: [
-                lang === 'ar' ? 'تحديد الجنس بدقة 99.9% بالدم أو الريش' : '99.9% accurate gender determination',
+                lang === 'ar' ? 'تحديد الجنس بالدم أو الريش' : 'Gender determination by blood or feather',
                 lang === 'ar' ? 'إصدار جواز وثيقة مختوم برقم الحجل' : 'Official passport document with ring number',
                 lang === 'ar' ? 'فحص فيزيائي شامل للوزن والريش' : 'Full physical weight & plumage exam',
               ],
@@ -425,8 +431,8 @@ export const AvianCareDnaPage: React.FC = () => {
               onChange={(e) => setSelectedService(e.target.value)}
               className="w-full bg-surface-container-low rounded-xl px-4 py-3 font-body-sm text-body-sm outline-none border border-outline-variant/30"
             >
-              <option value="Comprehensive Screening & DNA Package (250 SAR)">
-                {lang === 'ar' ? 'باقة الفحص الشامل والـ DNA (250 ر.س)' : 'Comprehensive Screening & DNA Package (250 SAR)'}
+              <option value="Comprehensive Screening & Genetic Package (250 SAR)">
+                {lang === 'ar' ? 'باقة الفحص الشامل والتحليل الجيني (250 ر.س)' : 'Comprehensive Screening & Genetic Package (250 SAR)'}
               </option>
               <option value="Complete PCR Viral Package (450 SAR)">
                 {lang === 'ar' ? 'الباقة الفيروسية المتكاملة PCR (450 ر.س)' : 'Complete PCR Viral Package (450 SAR)'}

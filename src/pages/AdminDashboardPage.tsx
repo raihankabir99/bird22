@@ -198,7 +198,7 @@ export const AdminDashboardPage: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'bird-lovers-al-ahsa-report.csv';
+    link.download = 'petnestle-al-ahsa-report.csv';
     link.click();
     URL.revokeObjectURL(url);
     showToast(lang === 'ar' ? 'تم تصدير التقرير التشغيلي CSV بنجاح' : 'Operational CSV report exported successfully', 'success');
@@ -225,13 +225,13 @@ export const AdminDashboardPage: React.FC = () => {
           sidebarOpen ? 'translate-x-0' : lang === 'ar' ? 'translate-x-full lg:translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
-        <div className="p-6 space-y-6 overflow-y-auto">
+        <div className="p-6 space-y-6 overflow-y-auto no-scrollbar">
           {/* Ops Brand */}
           <div className="flex items-center justify-between border-b border-tertiary-container pb-4">
             <div className="flex items-center gap-3">
               <SafeImage
                 src={BRAND_LOGO_URL}
-                alt="Bird Lovers Logo"
+                alt="PetNestle Logo"
                 className="w-11 h-11 rounded-xl object-contain bg-surface-container-lowest p-1"
               />
               <div>
@@ -426,7 +426,7 @@ export const AdminDashboardPage: React.FC = () => {
                 {lang === 'ar' ? 'مركز القيادة والعمليات البيطرية — فرع الهفوف' : 'Veterinary Command & Operations Center — Al-Hofuf'}
               </h2>
               <p className="font-body-sm text-body-sm text-on-surface-variant">
-                {lang === 'ar' ? 'متابعة فورية لمخزون النوادر، شهادات الـ DNA، الأعلاف، وطلبات العملاء' : 'Real-time monitoring of rare stock, DNA certs, nutrition, and client orders'}
+                {lang === 'ar' ? 'متابعة فورية لمخزون النوادر، الوثائق المسجلة، الأعلاف، وطلبات العملاء' : 'Real-time monitoring of rare stock, recorded documents, nutrition, and client orders'}
               </p>
             </div>
 
@@ -542,7 +542,7 @@ export const AdminDashboardPage: React.FC = () => {
                   + {dict.admin.addBird}
                 </button>
               </div>
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto no-scrollbar">
                 <table className="w-full text-start border-collapse">
                   <thead className="bg-surface-container-low font-label-md text-label-md text-on-surface-variant">
                     <tr>
@@ -645,7 +645,7 @@ export const AdminDashboardPage: React.FC = () => {
                     {supplies.length} {lang === 'ar' ? 'أصناف' : 'items'}
                   </span>
                 </div>
-                <div className="space-y-3 max-h-96 overflow-y-auto pr-1">
+                <div className="space-y-3 max-h-96 overflow-y-auto pr-1 no-scrollbar">
                   {supplies.map((sup) => {
                     const isLow = sup.stockCount <= (sup.minStock ?? 8);
                     return (

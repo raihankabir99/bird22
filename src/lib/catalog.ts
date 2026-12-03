@@ -1,4 +1,5 @@
 import { CatalogItem, ItemCategory } from '../types';
+import { CATALOG_EN } from '../data/catalogEnglish';
 
 export type SegmentFilter = 'all' | 'parrot' | 'supply';
 export type SortOption = 'featured' | 'price-desc' | 'price-asc' | 'newest';
@@ -44,6 +45,60 @@ export function getStockInfo(item: CatalogItem): StockInfo {
 
 export function isItemPurchasable(item: CatalogItem): boolean {
   return getStockInfo(item).canPurchase;
+}
+
+/**
+ * English copy accessors. Arabic stays the source record; the English view reads
+ * `CATALOG_EN` and falls back to the Arabic value, which every call site renders
+ * with `dir="auto"` so bidi punctuation keeps its place in either direction.
+ */
+export function itemSubtitle(item: CatalogItem, lang: Lang): string {
+  return lang === 'ar' ? item.subtitle : (CATALOG_EN[item.id]?.subtitle ?? item.subtitle);
+}
+
+export function itemDescription(item: CatalogItem, lang: Lang): string {
+  return lang === 'ar' ? item.description : (CATALOG_EN[item.id]?.description ?? item.description);
+}
+
+export function itemAge(item: CatalogItem, lang: Lang): string | undefined {
+  return lang === 'ar' ? item.age : (CATALOG_EN[item.id]?.age ?? item.age);
+}
+
+export function itemWeight(item: CatalogItem, lang: Lang): string | undefined {
+  return lang === 'ar' ? item.weight : (CATALOG_EN[item.id]?.weight ?? item.weight);
+}
+
+export function itemDiet(item: CatalogItem, lang: Lang): string | undefined {
+  return lang === 'ar' ? item.diet : (CATALOG_EN[item.id]?.diet ?? item.diet);
+}
+
+export function itemAvailability(item: CatalogItem, lang: Lang): string {
+  return lang === 'ar' ? item.availabilityText : (CATALOG_EN[item.id]?.availability ?? item.availabilityText);
+}
+
+export function itemLocation(item: CatalogItem, lang: Lang): string {
+  return lang === 'ar' ? item.locationText : (CATALOG_EN[item.id]?.location ?? item.locationText);
+}
+
+export function itemBadgeText(item: CatalogItem, lang: Lang): string {
+  if (lang === 'ar') return item.badgeText ?? '';
+  return CATALOG_EN[item.id]?.badgeText ?? item.badgeText ?? '';
+}
+
+export function itemTags(item: CatalogItem, lang: Lang): string[] {
+  if (lang === 'ar') return item.tags;
+  return CATALOG_EN[item.id]?.tags ?? item.tags;
+}
+
+/** Gallery captions follow the image order in `item.gallery`. */
+export function galleryLabel(
+  item: CatalogItem,
+  index: number,
+  fallback: string,
+  lang: Lang
+): string {
+  if (lang === 'ar') return fallback;
+  return CATALOG_EN[item.id]?.galleryLabels?.[index] ?? fallback;
 }
 
 export function formatSar(amount: number, lang: Lang): string {
@@ -186,4 +241,17 @@ export function sortCatalog(items: CatalogItem[], sort: SortOption): CatalogItem
   if (sort === 'price-asc') return [...items].sort((a, b) => a.price - b.price);
   if (sort === 'newest') return [...items].reverse();
   return items;
+}
+
+/**
+ * Deterministic hero rotation: picks an available/reservable bird by day of year.
+ * The hero only ever shows a bird the visitor can actually reserve today.
+ */
+export function selectHeroBird(catalog: CatalogItem[], lang: Lang): CatalogItem | undefined {
+  const eligible = catalog.filter((c) => c.segment === 'parrot' && getStockInfo(c).canPurchase);
+  if (eligible.length === 0) return undefined;
+  const startOfYear = new Date(new Date().getFullYear(), 0, 0);
+  const dayOfYear = Math.floor((new Date().getTime() - startOfYear.getTime()) / 86400000);
+  const index = dayOfYear % eligible.length;
+  return eligible[index];
 }
